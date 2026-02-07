@@ -1,0 +1,19 @@
+{% if breadcrumb and breadcrumb|length > 0 %}
+<nav class="breadcrumb" aria-label="Fil d’Ariane">
+    <ol class="breadcrumb-list">
+        {% for item in breadcrumb %}
+            <li class="breadcrumb-item">
+                {% if item.url %}
+                    <a class="breadcrumb-link" href="{{ item.url }}">{{ item.label }}</a>
+                {% else %}
+                    <span class="breadcrumb-current">{{ item.label }}</span>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ol>
+</nav>
+{% else %}
+<nav class="breadcrumb breadcrumb--empty" aria-label="Fil d’Ariane">
+    <span class="breadcrumb-current">Bibliothèque</span>
+</nav>
+{% endif %}

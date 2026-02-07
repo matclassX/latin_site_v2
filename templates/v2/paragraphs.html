@@ -1,0 +1,106 @@
+{% extends "v2/base.html" %}
+
+{% block title %}Paragraphes — {{ part.title }}{% endblock %}
+
+{% block top_actions %}
+  <a class="btn" href="{{ url_for('v2_parts', work_id=work.id) }}">← Parties</a>
+{% endblock %}
+
+{% block content %}
+
+<div class="stack">
+  <div>
+    <div class="kicker">Bibliothèque</div>
+
+    <div class="row">
+      <div>
+        <h1 class="h1">Paragraphes</h1>
+
+        <div class="page-meta">
+          <div class="meta-line">
+            <span class="meta-k">Auteur</span>
+            <span class="meta-v">{{ author.name }}</span>
+          </div>
+
+          <div class="meta-chips" aria-label="Contexte">
+            <span class="chip chip-static">Œuvre</span>
+            <span class="chip chip-strong">{{ work.title }}</span>
+
+            <span class="chip chip-static">Partie</span>
+            <span class="chip">{{ part.title }}</span>
+
+            {# Robuste : part.slug peut ne pas exister selon le schéma #}
+            {% if part.slug is defined and part.slug %}
+              <span class="chip chip-muted">{{ part.slug }}</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div class="inline-actions">
+        {# Actions futures #}
+      </div>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  {% if paragraphs|length == 0 %}
+    <div class="panel">
+      <div class="h2">Aucun paragraphe</div>
+      <p class="lead" style="margin:0;">Cette partie ne contient aucun paragraphe dans la base V2.</p>
+    </div>
+  {% else %}
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">Liste</div>
+        <div class="panel-subtitle">{{ paragraphs|length }} éléments</div>
+      </div>
+
+      <div class="panel-body" style="padding:0;">
+        <table class="list-table">
+          <thead>
+            <tr>
+              <th style="width:70px;">#</th>
+              <th>Titre</th>
+              <th style="width:180px; text-align:right;">Accès</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for g in paragraphs %}
+              <tr class="row-clickable">
+                <td class="muted">
+                  {% if g.n is defined and g.n is not none %}{{ g.n }}{% else %}—{% endif %}
+                </td>
+
+                <td>
+                  <a class="row-link"
+                     href="{{ url_for('v2_phrases', paragraph_id=g.id) }}"
+                     aria-label="Voir les phrases du paragraphe {{ g.title }}">
+                    <div class="row-main">
+                      <div class="item-title">{{ g.title }}</div>
+                      {% if g.slug is defined and g.slug %}
+                        <div class="item-meta">{{ g.slug }}</div>
+                      {% endif %}
+                      <div class="row-cta">Voir les phrases →</div>
+                    </div>
+                  </a>
+                </td>
+
+                <td style="text-align:right;">
+                  <a class="btn"
+                     href="{{ url_for('v2_phrases', paragraph_id=g.id) }}">
+                    Phrases
+                  </a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+{% endblock %}

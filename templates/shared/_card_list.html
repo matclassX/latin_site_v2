@@ -1,0 +1,27 @@
+<section class="card-list">
+    {% for it in items %}
+        <article class="card">
+            <div class="card-body">
+                <div class="card-head">
+                    {% if it.badge %}
+                        <span class="badge">{{ it.badge }}</span>
+                    {% endif %}
+
+                    {% if it.url %}
+                        <a class="card-title" href="{{ it.url }}">{{ it.title }}</a>
+                    {% else %}
+                        <div class="card-title">{{ it.title }}</div>
+                    {% endif %}
+                </div>
+
+                {% if it.subtitle %}
+                    <div class="card-subtitle">{{ it.subtitle }}</div>
+                {% endif %}
+
+                {% if it.meta %}
+                    <div class="card-meta">{{ it.meta }}</div>
+                {% endif %}
+            </div>
+        </article>
+    {% endfor %}
+</section>

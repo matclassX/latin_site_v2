@@ -1,0 +1,83 @@
+{% extends "v2/base.html" %}
+
+{% block title %}Admin — Utilisateurs{% endblock %}
+{% block brand_subtitle %}Admin{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="card-head">
+    <div class="card-title">Utilisateurs</div>
+    <div class="card-subtle">Créer · activer/désactiver · entrer comme · assigner corpus.</div>
+  </div>
+
+  <hr class="sep">
+
+  <h3>Créer un utilisateur</h3>
+  <form method="post" action="{{ url_for('bp_admin.v2_admin_users_create') }}" class="form-row">
+    <input class="input" name="slug" placeholder="slug (ex: eleve1)" required>
+    <input class="input" name="display_name" placeholder="nom affiché (optionnel)">
+    <select class="input" name="is_active">
+      <option value="1">actif</option>
+      <option value="0">inactif</option>
+    </select>
+    <button class="btn primary" type="submit">Créer</button>
+  </form>
+
+  <hr class="sep">
+
+  <h3>Importer corpus (CSV)</h3>
+  <div class="hint subtle">Colonnes attendues : <strong>user_slug;paragraph_slug</strong></div>
+  <form method="post" action="{{ url_for('bp_admin.v2_admin_users_import_paragraphs_csv') }}" enctype="multipart/form-data" class="form-row">
+    <input class="input" type="file" name="csv_file" accept=".csv,text/csv">
+    <button class="btn" type="submit">Importer</button>
+  </form>
+
+  <hr class="sep">
+
+  <h3>Liste</h3>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Slug</th>
+        <th>Nom</th>
+        <th>Actif</th>
+        <th>Dues</th>
+        <th>Dernier login</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>
+          <a href="{{ url_for('bp_admin.v2_admin_user_detail', user_id=u.id) }}">
+            {{ u.slug }}
+          </a>
+          {% if active_user_id and (u.id == active_user_id) %}<span class="subtle"> — actif (session)</span>{% endif %}
+        </td>
+        <td>{{ u.display_name if u.display_name is defined else "—" }}</td>
+        <td>
+          {% if u.is_active is defined %}
+            {{ "oui" if u.is_active else "non" }}
+          {% else %}
+            —
+          {% endif %}
+        </td>
+        <td>{{ u.due_count }}</td>
+        <td>{{ u.last_login_at if u.last_login_at is defined else "—" }}</td>
+        <td style="white-space:nowrap;">
+          <form method="post" action="{{ url_for('bp_admin.v2_admin_users_impersonate', user_id=u.id) }}" style="display:inline;">
+            <button class="btn" type="submit">Entrer</button>
+          </form>
+          {% if u.is_active is defined %}
+          <form method="post" action="{{ url_for('bp_admin.v2_admin_users_toggle_active', user_id=u.id) }}" style="display:inline;">
+            <button class="btn" type="submit">Activer/Désactiver</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

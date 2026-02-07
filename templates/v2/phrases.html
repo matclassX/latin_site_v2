@@ -1,0 +1,103 @@
+{% extends "v2/base.html" %}
+
+{% block title %}Phrases — {{ paragraph.title }}{% endblock %}
+
+{% block top_actions %}
+  <a class="btn" href="{{ url_for('v2_paragraphs', part_id=part.id) }}">← Paragraphes</a>
+{% endblock %}
+
+{% block content %}
+
+{# Robuste : si app.py ne fournit pas first_phrase_id, on le calcule ici #}
+{% set first_phrase_id = (phrases[0].id if phrases and phrases|length > 0 else None) %}
+
+<div class="stack">
+  <div>
+    <div class="kicker">Bibliothèque</div>
+
+    <div class="row">
+      <div>
+        <h1 class="h1">Phrases</h1>
+
+        <div class="page-meta">
+          <div class="meta-line">
+            <span class="meta-k">Auteur</span>
+            <span class="meta-v">{{ author.name }}</span>
+          </div>
+
+          <div class="meta-chips">
+            <span class="chip chip-static">Œuvre</span>
+            <span class="chip chip-strong">{{ work.title }}</span>
+
+            <span class="chip chip-static">Partie</span>
+            <span class="chip">{{ part.title }}</span>
+
+            <span class="chip chip-static">Paragraphe</span>
+            <span class="chip">{{ paragraph.title }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="inline-actions">
+        {% if first_phrase_id %}
+          <a class="btn primary" href="{{ url_for('v2_study', phrase_id=first_phrase_id) }}">Étudier (début)</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  {% if phrases|length == 0 %}
+    <div class="panel">
+      <div class="h2">Aucune phrase</div>
+      <p class="lead" style="margin:0;">Ce paragraphe ne contient aucune phrase dans la base V2.</p>
+    </div>
+  {% else %}
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">Liste</div>
+        <div class="panel-subtitle">{{ phrases|length }} phrases</div>
+      </div>
+
+      <div class="panel-body" style="padding:0;">
+        <table class="list-table">
+          <thead>
+            <tr>
+              <th style="width:70px;">#</th>
+              <th>Texte</th>
+              <th style="width:140px; text-align:right;">Accès</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for ph in phrases %}
+              <tr class="row-clickable">
+                <td class="muted">
+                  {% if ph.n is defined and ph.n is not none %}{{ ph.n }}{% else %}—{% endif %}
+                </td>
+
+                <td>
+                  <a class="row-link"
+                     href="{{ url_for('v2_study', phrase_id=ph.id) }}"
+                     aria-label="Étudier la phrase {% if ph.n is defined and ph.n is not none %}{{ ph.n }}{% endif %}">
+                    <div class="item-title">{{ ph.content }}</div>
+                  </a>
+                </td>
+
+                <td style="text-align:right;">
+                  <a class="btn"
+                     href="{{ url_for('v2_study', phrase_id=ph.id) }}">
+                    Étudier
+                  </a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,65 @@
+{# /Users/mat/Desktop/latin_site_v2/templates/v2/base.html — V2 BASE (GLOBAL THEME PICKER) #}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Latin Study{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CSS V2 (global) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='v2/css/layout.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='v2/css/tokens.css') }}">
+
+  {# IMPORTANT:
+     - Ne pas charger v2/css/study.css ici (chargé par study.html)
+     - Les CSS spécifiques doivent être injectés via block head
+   #}
+  {% block head %}{% endblock %}
+</head>
+
+<body class="{% block body_class %}{% endblock %}">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      {# Brand = point stable (Accueil) #}
+      <a href="{{ url_for('v2_home') }}" class="brand">Latin Study</a>
+      <div class="brand-sub">{% block page_tag %}{% endblock %}</div>
+    </div>
+
+    <div class="topbar-right">
+      {# THEME PICKER GLOBAL (compact, 1 ligne) #}
+      <div class="tb-theme" aria-label="Thème">
+        <div class="tb-theme__row" role="list" aria-label="Raccourcis thèmes">
+          <button type="button" class="tb-swatch" data-theme="acier" aria-label="Acier"></button>
+          <button type="button" class="tb-swatch" data-theme="ambre" aria-label="Ambre"></button>
+          <button type="button" class="tb-swatch" data-theme="pourpre" aria-label="Pourpre"></button>
+          <button type="button" class="tb-swatch" data-theme="sauge" aria-label="Sauge"></button>
+          <button type="button" class="tb-swatch" data-theme="gris" aria-label="Gris"></button>
+        </div>
+      </div>
+
+      {# Contenu variable (ex: Se connecter sur Home / Logout sur pages privées) #}
+      {% block top_actions %}{% endblock %}
+    </div>
+  </header>
+
+  <!-- Main container -->
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      {% block footer_text %}Latin Study — accueil, launcher, atelier, cartes &amp; SRS{% endblock %}
+    </div>
+  </footer>
+
+  <!-- JS (global, stable) -->
+ <script defer src="{{ url_for('static', filename='v2/js/ui.js') }}"></script>
+ <script defer src="{{ url_for('static', filename='v2/js/theme_global.js') }}"></script>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

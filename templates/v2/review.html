@@ -1,0 +1,93 @@
+{# /Users/mat/Desktop/latin_site_v2/templates/v2/review.html — V1.0 #}
+{% extends "v2/base.html" %}
+
+{% block title %}Révision{% endblock %}
+{% block brand_subtitle %}Révision SRS{% endblock %}
+{% block body_class %}is-user{% endblock %}
+
+{% block top_actions %}
+  <a class="btn" href="{{ url_for('v2_user_home') }}">Espace utilisateur</a>
+  <a class="btn" href="{{ url_for('v2_cards') }}">Cartes</a>
+  <a class="btn" href="{{ url_for('v2_study') }}">Étude</a>
+{% endblock %}
+
+{% block content %}
+
+<section class="card">
+  <div class="card-head">
+    <div>
+      <div class="card-title">Révision</div>
+      <div class="card-subtle">Front → révélation → note (SRS).</div>
+    </div>
+    <div class="hint subtle">
+      Due : <b>{{ due_count or 0 }}</b>
+    </div>
+  </div>
+</section>
+
+{% if card %}
+<section class="card" style="margin-top:12px;">
+  <div style="display:flex; gap:16px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;">
+    <div style="min-width:280px;">
+      <div class="hint subtle">FRONT</div>
+      <div style="font-size:32px; font-weight:800; letter-spacing:.02em; margin-top:6px;">
+        {{ card.front }}
+      </div>
+      <div class="subtle" style="margin-top:6px;">
+        {{ card.lexeme_key }}
+      </div>
+    </div>
+
+    <div style="display:flex; gap:10px; align-items:center;">
+      <button class="btn" type="button" id="btnReveal">Révéler</button>
+    </div>
+  </div>
+
+  <div id="backZone" style="display:none; margin-top:14px;">
+    <div class="hint subtle">BACK</div>
+    <div style="margin-top:6px; font-size:18px;">
+      {{ card.back or '—' }}
+    </div>
+
+    <div style="margin-top:14px;">
+      <div class="hint subtle" style="margin-bottom:8px;">Évalue ta réponse</div>
+
+      <form method="post" action="{{ url_for('v2_review_answer') }}" style="display:flex; gap:8px; flex-wrap:wrap;">
+        <input type="hidden" name="card_id" value="{{ card.card_id }}">
+        <button class="btn" name="rating" value="0" type="submit">0 · Échec</button>
+        <button class="btn" name="rating" value="1" type="submit">1 · Difficile</button>
+        <button class="btn" name="rating" value="2" type="submit">2 · Bon</button>
+        <button class="btn" name="rating" value="3" type="submit">3 · Facile</button>
+      </form>
+
+      <div class="subtle" style="margin-top:10px;">
+        reps: {{ card.reps or 0 }} · lapses: {{ card.lapses or 0 }} · state: {{ card.state or 'new' }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  const btn = document.getElementById("btnReveal");
+  const back = document.getElementById("backZone");
+  if(btn && back){
+    btn.addEventListener("click", () => {
+      back.style.display = "block";
+      btn.disabled = true;
+      btn.textContent = "Révélé";
+    });
+  }
+})();
+</script>
+
+{% else %}
+<section class="card" style="margin-top:12px;">
+  <div class="hint subtle" style="padding:14px;">
+    ✅ Rien à réviser pour l’instant.
+    <br>➡️ Va dans <b>Étude</b> et stocke quelques cartes.
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

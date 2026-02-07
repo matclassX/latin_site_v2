@@ -1,0 +1,162 @@
+{# FICHIER : bibliotheque.html
+   EMPLACEMENT : /Users/mat/Desktop/latin_site_v2/templates/v2/bibliotheque.html
+   BIBLIOTHÈQUE — V1.3 (RECHERCHE META + TRI ALPHA)
+#}
+{% extends "v2/base.html" %}
+
+{% block title %}Bibliothèque{% endblock %}
+{% block body_class %}is-user is-bibliotheque{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='v2/css/user.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='v2/css/bibliotheque.css') }}">
+{% endblock %}
+
+{% block top_actions %}
+  <div class="u-topbar-actions" role="navigation" aria-label="Actions haut de page">
+    <a class="btn" href="{{ url_for('v2_user_home') }}">Atelier</a>
+    <a class="btn" href="{{ url_for('v2_cards') }}">Cartes</a>
+    <a class="btn" href="{{ url_for('v2_review') }}">
+      Révision <span class="pill u-pill-inline">{{ due_count|default(0) }}</span>
+    </a>
+
+    <span class="u-topsep" aria-hidden="true"></span>
+
+    <a class="btn" href="{{ url_for('v2_login') }}">Changer d’utilisateur</a>
+    <a class="btn" href="{{ url_for('v2_logout') }}">Logout</a>
+  </div>
+{% endblock %}
+
+{% block content %}
+<section class="card u-hero u-bib-hero">
+
+  <div class="u-hero__head">
+    <div class="u-hero__title">
+      <div class="card-title">Bibliothèque</div>
+      <div class="card-subtle">Lire (bloc) • Ouvrir (étude) • Continuer</div>
+    </div>
+
+    <div class="u-metrics" aria-label="Indicateurs">
+      <div class="u-metric">
+        <div class="u-metric__k">Cartes dues</div>
+        <div class="u-metric__v">
+          {{ due_count|default(0) }}
+          {% if due_count|default(0)|int > 0 %}
+            <span class="pill pill--hot">à faire</span>
+          {% else %}
+            <span class="pill">ok</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="u-divider" role="presentation"></div>
+
+  {# =========================================================
+     LECTURE (BLOC) — si paragraph_id sélectionné
+     ========================================================= #}
+  {% if selected_paragraph_id|default(0)|int > 0 and selected_text %}
+    <section class="u-panel u-panel--reading" aria-label="Lecture en bloc">
+      <div class="u-panel__head">
+        <div class="u-panel__title">Lecture</div>
+        <div class="u-panel__subtle">
+          {{ selected_text.author_name }} • {{ selected_text.work_title }} • {{ selected_text.part_title }} • {{ selected_text.paragraph_title }}
+        </div>
+      </div>
+
+      <div class="u-actions" role="navigation" aria-label="Actions lecture">
+        <a class="btn" href="{{ url_for('v2_bibliotheque', q=q|default('')) }}">Fermer</a>
+
+        {% if selected_text_phrases and selected_text_phrases|length > 0 %}
+          <a class="btn primary" href="{{ url_for('v2_study', phrase_id=selected_text_phrases[0].id) }}">Étudier (début)</a>
+        {% endif %}
+      </div>
+
+      <div class="u-reading-block" aria-label="Texte en bloc">
+        {{ selected_text_text }}
+      </div>
+    </section>
+
+    <div class="u-divider" role="presentation"></div>
+  {% endif %}
+
+ 
+  {# =========================================================
+     TEXTES — Recherche meta + Tri alpha
+     ========================================================= #}
+  <section class="u-panel" aria-label="Textes">
+    <div class="u-panel__head">
+      <div class="u-panel__title">Textes</div>
+      <div class="u-panel__subtle">Tri : A→Z (auteur, œuvre, ordre). Ouvrir = étude. Lire = bloc.</div>
+    </div>
+
+    <form method="get" action="{{ url_for('v2_bibliotheque') }}" class="u-bib-controls" aria-label="Recherche bibliothèque">
+      <div class="u-bib-controls__row">
+        <input
+          class="input u-bib-q"
+          type="search"
+          name="q"
+          value="{{ q|default('') }}"
+          placeholder="Recherche : auteur, œuvre, titre…"
+          autocomplete="off"
+        />
+        <button class="btn primary" type="submit">Rechercher</button>
+
+        {% if q %}
+          <a class="btn" href="{{ url_for('v2_bibliotheque') }}">Effacer</a>
+        {% endif %}
+      </div>
+    </form>
+
+    {% if accessible_texts %}
+      <div class="u-library__grid" aria-label="Textes accessibles">
+        {% for it in accessible_texts %}
+          <article class="u-libitem">
+            <div class="u-libitem__title">{{ it.paragraph_title }}</div>
+
+            <div class="u-libitem__meta">
+              <span class="pill">{{ it.author_name }}</span>
+              <span class="pill pill--muted">{{ it.work_title }}</span>
+              <span class="pill pill--muted">{{ it.part_title }}</span>
+            </div>
+
+            <div class="u-bib-stats">
+              <div class="u-bib-stat">
+                <div class="u-bib-stat__k">Progression</div>
+                <div class="u-bib-stat__v">
+                  {{ it.seen_phrases }}/{{ it.total_phrases }}
+                  <span class="pill pill--muted">{{ it.pct }}%</span>
+                </div>
+              </div>
+
+              <div class="u-bib-stat">
+                <div class="u-bib-stat__k">Dernière</div>
+                <div class="u-bib-stat__v">
+                  {% if it.last_phrase_n %}phrase {{ it.last_phrase_n }}{% else %}—{% endif %}
+                </div>
+              </div>
+            </div>
+
+            <div class="u-libitem__cta">
+              <a class="btn primary" href="{{ it.href_open }}">Ouvrir</a>
+              <a class="btn" href="{{ it.href_read }}{% if q %}&q={{ q|urlencode }}{% endif %}">Lire</a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      {% if q %}
+        <div class="u-empty hint subtle">Aucun résultat pour “{{ q }}”.</div>
+      {% else %}
+        <div class="u-empty hint subtle">Aucun texte disponible.</div>
+      {% endif %}
+    {% endif %}
+  </section>
+
+</section>
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+{% endblock %}

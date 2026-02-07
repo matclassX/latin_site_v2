@@ -1,0 +1,178 @@
+{# /Users/mat/Desktop/latin_site_v2/templates/v2/user_home.html
+   — USER SPACE (Atelier personnel) — V2.6 (ERGONOMIE: air + split actions + barre bibliothèque)
+#}
+{% extends "v2/base.html" %}
+
+{% block title %}Espace utilisateur{% endblock %}
+{% block body_class %}is-user{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='v2/css/user.css') }}">
+{% endblock %}
+
+{% block top_actions %}
+  <div class="u-topbar-actions" role="navigation" aria-label="Actions haut de page">
+    <a class="btn" href="{{ url_for('v2_login') }}">Changer d’utilisateur</a>
+    <a class="btn" href="{{ url_for('v2_logout') }}">Logout</a>
+  </div>
+{% endblock %}
+
+{% block content %}
+<section class="card u-hero">
+
+  <div class="u-hero__head">
+    <div class="u-hero__title">
+      <div class="card-title">Atelier personnel</div>
+      <div class="card-subtle">Reprendre • Stocker • Réviser</div>
+    </div>
+
+    <div class="u-metrics" aria-label="Indicateurs">
+      <div class="u-metric">
+        <div class="u-metric__k">Compte</div>
+        <div class="u-metric__v">{{ active_user_slug }}</div>
+      </div>
+
+      <div class="u-metric">
+        <div class="u-metric__k">Cartes dues</div>
+        <div class="u-metric__v">
+          {{ due_count|default(0) }}
+          {% if due_count|default(0)|int > 0 %}
+            <span class="pill pill--hot">à faire</span>
+          {% else %}
+            <span class="pill">ok</span>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if streak_days is defined and streak_days %}
+      <div class="u-metric">
+        <div class="u-metric__k">Régularité</div>
+        <div class="u-metric__v">{{ streak_days }} j</div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="u-divider" role="presentation"></div>
+
+  {% set _pid = (resume_phrase_id|default(0))|int %}
+  {% set _pn  = (resume_phrase_n|default(0))|int %}
+
+  {# =========================
+     BLOC 1 — CONTINUITÉ
+     - Objectif ergonomie: plus d’air entre boutons (gauche) et texte (droite)
+     ========================= #}
+  <section class="u-panel u-panel--resume" aria-label="Continuité">
+    <div class="u-panel__head">
+      <div class="u-panel__title">Continuité</div>
+    </div>
+
+    <div class="u-resume u-resume--grid u-resume--airy">
+
+      <div class="u-resume__actions" role="navigation" aria-label="Reprendre">
+        {% if _pid > 0 %}
+          <a class="btn primary" data-role="resume" href="{{ url_for('v2_study', phrase_id=_pid) }}">
+            Reprendre l’étude
+          </a>
+          <a class="btn" data-role="launch" href="{{ url_for('v2_launch') }}">
+            Choisir un autre texte
+          </a>
+        {% else %}
+          <a class="btn primary" data-role="launch" href="{{ url_for('v2_launch') }}">
+            Démarrer une étude
+          </a>
+        {% endif %}
+      </div>
+
+      <div class="u-resume__meta">
+        <div class="u-resume__line">
+          {% if _pn > 0 %}
+            <span class="u-resume__pill">Reprise : phrase {{ _pn }}</span>
+          {% elif _pid > 0 %}
+            <span class="u-resume__pill">Reprise : phrase #{{ _pid }}</span>
+          {% else %}
+            <span class="u-resume__pill u-resume__pill--muted">Aucune reprise</span>
+          {% endif %}
+
+          {% if resume_axis_text %}
+            <span class="u-resume__pill">Axe faible : {{ resume_axis_text }}</span>
+          {% endif %}
+        </div>
+
+        {% if resume_where %}
+          <div class="u-resume__where">{{ resume_where }}</div>
+        {% endif %}
+
+        {% if resume_excerpt %}
+          <div class="u-resume__excerpt">“{{ resume_excerpt }}”</div>
+        {% endif %}
+      </div>
+
+    </div>
+  </section>
+
+  <div class="u-divider" role="presentation"></div>
+
+  {# =========================
+     BLOC 2 — MÉMOIRE
+     - Objectif ergonomie: 2 gros boutons, gauche/droite, occupant toute la ligne (espace)
+     ========================= #}
+  <section class="u-panel" aria-label="Mémoire">
+    <div class="u-panel__head">
+      <div class="u-panel__title">Mémoire</div>
+      <div class="u-panel__subtle">Stock de cartes, et entretien par révision.</div>
+    </div>
+
+    <div class="u-actions u-actions--split" role="navigation" aria-label="Actions mémoire">
+      <a class="btn u-btn-wide u-btn-left" href="{{ url_for('v2_cards') }}">Cartothèque</a>
+
+      <a class="btn u-btn-wide u-btn-right" href="{{ url_for('v2_review') }}">
+        Révision (SRS)
+        <span class="pill u-pill-inline">{{ due_count|default(0) }}</span>
+      </a>
+    </div>
+
+    {% if recent_cards %}
+      <div class="u-cards-preview" aria-label="Cartes récentes">
+        {% for c in recent_cards[:5] %}
+          <div class="u-cardmini" title="{{ c.label }}">
+            <div class="u-cardmini__k">{{ c.label }}</div>
+            {% if c.kind %}<div class="u-cardmini__v">{{ c.kind }}</div>{% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+
+  <div class="u-divider" role="presentation"></div>
+
+  {# =========================
+     BLOC 3 — BIBLIOTHÈQUE
+     - Objectif ergonomie: une grande barre clickable pleine largeur
+     ========================= #}
+  <section class="u-panel" aria-label="Bibliothèque">
+    <div class="u-panel__head">
+      <div class="u-panel__title">Bibliothèque</div>
+      <div class="u-panel__subtle">Accès aux textes, lecture en bloc, reprise.</div>
+    </div>
+
+    <a class="u-barlink" href="{{ url_for('v2_bibliotheque') }}" role="button" aria-label="Ouvrir la bibliothèque">
+      <span class="u-barlink__k">Ouvrir la bibliothèque</span>
+      <span class="u-barlink__v">Textes • Lecture (bloc) • Continuité</span>
+    </a>
+  </section>
+
+  <div class="u-note hint subtle">
+    Ici, l’axe n’est pas “proposer des textes”, mais <strong>tenir un fil</strong> :
+    reprendre une phrase, stocker des cartes, réviser.
+  </div>
+
+</section>
+
+<div id="phraseTip" class="l-tip" role="tooltip" aria-hidden="true"></div>
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ url_for('static', filename='v2/js/user_theme.js') }}"></script>
+{% endblock %}

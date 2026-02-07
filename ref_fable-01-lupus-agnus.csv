@@ -1,0 +1,127 @@
+work_slug;part_slug;paragraph_slug;phrase_n;token_n_src;token_n_reord;mot;lemme;sens;sens_ref;categorie;marker7;cas;nombre;genre;degre;mode;temps;voix;personne;verbe_nombre;pronom_type;pronom_personne;pronom_nombre;pronom_genre;participe_type;participe_temps;participe_voix;notes;role_lat;state
+fables;l1;fable-01-lupus-agnus;1;1;7;Ad;ad;vers;vers;préposition;;accusatif;;;;;;;;;;;;;;;;préposition de direction (→ accusatif);;
+fables;l1;fable-01-lupus-agnus;1;2;9;rivum;rivus;rivière;rivière;nom;accusatif;accusatif;singulier;masculin;;;;;;;;;;;;;;complément de direction;;
+fables;l1;fable-01-lupus-agnus;1;3;8;eundem;idem; même;le même;adjectif;accusatif;accusatif;singulier;masculin;comparatif;;;;;;;;;;;;;épithète (accord avec rivum);;
+fables;l1;fable-01-lupus-agnus;1;4;1;lupus;lupus;loup;loup;nom;nominatif;nominatif;singulier;masculin;;;;;;;;;;;;;;sujet (S1);;
+fables;l1;fable-01-lupus-agnus;1;5;2;et;et;et;et;conjonction;;;;;;;;;;;;;;;;;;coordination;;
+fables;l1;fable-01-lupus-agnus;1;6;3;agnus;agnus;agneau;agneau;nom;nominatif;nominatif;singulier;masculin;;;;;;;;;;;;;;sujet (S2);;
+fables;l1;fable-01-lupus-agnus;1;7;6;venerant;venio;venir;étaient venus;verbe;verbes;;;;;indicatif;imparfait;active;3;pluriel;;;;;;;;;verbe principal (V);verbe principal (V)
+fables;l1;fable-01-lupus-agnus;1;8;10;,;,;,;,;ponctuation;;;;;;;;;;;;;;;;;;ponctuation (virgule d’incise);;
+fables;l1;fable-01-lupus-agnus;1;9;5;siti;sitis;soif;soif;nom;ablatif;ablatif;singulier;féminin;;;;;;;;;;;;;;ablatif de cause (dans l’incise);;
+fables;l1;fable-01-lupus-agnus;1;10;4;compulsi;compello;pousser/contraints;poussés/contraints;participe;verbes;nominatif;pluriel;masculin;;participe;parfait;passive;;;;;;;;PPP;parfait;passive;PPP accordé au sujet (lupus et agnus);attribut/épithète du sujet (incise)
+fables;l1;fable-01-lupus-agnus;1;11;11;.;.;.;.;ponctuation;;;;;;;;;;;;;;;;;;fin de phrase;;
+fables;l1;fable-01-lupus-agnus;2;1;2;Superior;superior;plus haut;plus haut;adjectif;nominatif;nominatif;singulier;masculin;comparatif;;;;;;;;;;;;;attribut/épithète du sujet (lupus);;
+fables;l1;fable-01-lupus-agnus;2;2;3;stabat;sto;tenir;se tenait;verbe;verbes;;;;;indicatif;imparfait;active;3;singulier;;;;;;;;;verbe principal (V);verbe principal (V)
+fables;l1;fable-01-lupus-agnus;2;3;1;lupus;lupus;loup;loup;nom;nominatif;nominatif;singulier;masculin;;;;;;;;;;;;;;sujet;;
+fables;l1;fable-01-lupus-agnus;2;4;7;,;,;,;,;ponctuation;;;;;;;;;;;;;;;;;;ponctuation (césure);;
+fables;l1;fable-01-lupus-agnus;2;5;6;longeque;longe;loin;loin;adverbe;;;;;;;;;;;;;;;;;;= longe + enclitique -que (à conserver en 1 token);;
+fables;l1;fable-01-lupus-agnus;2;6;5;inferior;inferior;plus bas;plus bas;adjectif;nominatif;nominatif;singulier;masculin;comparatif;;;;;;;;;;;;;attribut/épithète du sujet (agnus);;
+fables;l1;fable-01-lupus-agnus;2;7;4;agnus;agnus;agneau;agneau;nom;nominatif;nominatif;singulier;masculin;;;;;;;;;;;;;;sujet (2e proposition implicite);;
+fables;l1;fable-01-lupus-agnus;2;8;8;.;.;.;.;ponctuation;;;;;;;;;;;;;;;;;;fin de phrase;;
+fables;l1;fable-01-lupus-agnus;3;1;8;Tunc;tunc;alors;alors;adverbe;;;;;;;;;;;;;;;;;;connecteur temporel (en tête en latin;déplacé en T si besoin);
+fables;l1;fable-01-lupus-agnus;3;2;6;fauce;faux;gorge;gorge;nom;ablatif;ablatif;singulier;féminin;;;;;;;;;;;;;;ablatif de moyen/manière;;
+fables;l1;fable-01-lupus-agnus;3;3;7;improba;improbus;cruelle;cruelle;adjectif;ablatif;ablatif;singulier;féminin;positif;;;;;;;;;;;;;épithète (accord avec fauce);;
+fables;l1;fable-01-lupus-agnus;3;4;1;latro;latro;brigand;brigand;nom;nominatif;nominatif;singulier;masculin;;;;;;;;;;;;;;sujet;;
+fables;l1;fable-01-lupus-agnus;3;5;2;incitatus;incito;excité/provoqué;excité/provoqué;participe;verbes;nominatif;singulier;masculin;;participe;parfait;passive;;;;;;;;PPP;parfait;passive;PPP accordé à latro;épithète/attribut du sujet
+fables;l1;fable-01-lupus-agnus;3;6;5;iurgii;iurgium;querelle;querelle;nom;génitif;génitif;singulier;neutre;;;;;;;;;;;;;;complément du nom (de causam);;
+fables;l1;fable-01-lupus-agnus;3;7;4;causam;causa;prétexte;prétexte;nom;accusatif;accusatif;singulier;féminin;;;;;;;;;;;;;;COD de intulit;;
+fables;l1;fable-01-lupus-agnus;3;8;3;intulit;infero;introduisit/présenta;introduisit/présenta;verbe;verbes;;;;;indicatif;parfait;active;3;singulier;;;;;;;;;verbe principal (V);verbe principal (V)
+fables;l1;fable-01-lupus-agnus;3;9;9;.;.;.;.;ponctuation;;;;;;;;;;;;;;;;;;fin de phrase;;
+fables;l1;fable-01-lupus-agnus;4;1;8;';';';';';;ponctuation;;;;;;;;;;;;;;;;;;guillemet (ou apostrophe) ouvrant
+fables;l1;fable-01-lupus-agnus;4;2;1;Cur;cur;pourquoi;pourquoi;adverbe;;;;;;;;;;;;;;;;;;interrogatif;;
+fables;l1;fable-01-lupus-agnus;4;3;9;';';';';';;ponctuation;;;;;;;;;;;;;;;;;;guillemet fermant (autour de Cur)
+fables;l1;fable-01-lupus-agnus;4;4;7;inquit;inquam;dit;dit;verbe;verbes;;;;;indicatif;présent;active;3;singulier;;;;;;;;;incise (verbe de parole);incise (verbe de parole)
+fables;l1;fable-01-lupus-agnus;4;5;10;';';';';';;ponctuation;;;;;;;;;;;;;;;;;;guillemet ouvrant (suite discours)
+fables;l1;fable-01-lupus-agnus;4;6;5;turbulentam;turbulentus;troublée;troublée;adjectif;accusatif;accusatif;singulier;féminin;positif;;;;;;;;;;;;;épithète (du COD);;
+fables;l1;fable-01-lupus-agnus;4;7;2;fecisti;facio;tu as fait / tu as rendu;tu as fait / tu as rendu;verbe;verbes;;;;;indicatif;parfait;active;2;singulier;;;;;;;;— V;parfait 2e pers. sg;V
+fables;l1;fable-01-lupus-agnus;4;8;3;mihi;ego;à moi;à moi;pronom;datif;datif;singulier;;;;;;;;;;personnel;1;singulier;;;COI;;
+fables;l1;fable-01-lupus-agnus;4;9;4;aquam;aqua;eau;eau;nom;accusatif;accusatif;singulier;féminin;;;;;;;;;;;;;;COD;;
+fables;l1;fable-01-lupus-agnus;4;10;6;bibenti;bibo;buvant;buvant;participe;datif;datif;singulier;masculin/féminin;;participe;présent;active;;;;;;;;;;— présent — active;participe présent au datif;se rattache à mihi (= « à moi buvant »)
+fables;l1;fable-01-lupus-agnus;4;11;11;?;?;?;?;ponctuation;;;;;;;;;;;;;;;;;;fin interrogative;;
+fables;l1;fable-01-lupus-agnus;4;12;12;';';';';';;ponctuation;;;;;;;;;;;;;;;;;;guillemet fermant
+fables;l1;fable-01-lupus-agnus;4;13;13;.;.;.;.;ponctuation;;;;;;;;;;;;;;;;;;point final (contrainte de ligne);;
+fables;l1;fable-01-lupus-agnus;5;1;1;Laniger;laniger;l’agneau / le laineux;l’agneau / le laineux;nom;nominatif;nominatif;singulier;masculin;;;;;;;;;;;;;;sujet;;
+fables;l1;fable-01-lupus-agnus;5;2;3;contra;contra;en retour;en retour;adverbe;;;;;;;;;;;;;;;;;;CC;;
+fables;l1;fable-01-lupus-agnus;5;3;2;timens;timeo;craignant;craignant;participe;verbes;nominatif;singulier;masculin;;participe;présent;active;;;;;;;;;;— présent;active;accord avec Laniger
+fables;l1;fable-01-lupus-agnus;5;4;4;';';';';';;ponctuation;;;;;;;;;;;;;;;;;;guillemet ouvrant
+fables;l1;fable-01-lupus-agnus;5;5;5;Qui;qui;comment;comment;adverbe;;;;;;;;;;;;;;;;;;interrogatif;;
+fables;l1;fable-01-lupus-agnus;5;6;6;possum;possum;puis-je;puis-je;verbe;verbes;;;;;indicatif;présent;active;1;singulier;;;;;;;;— V;verbe principal interrogatif;V
+fables;l1;fable-01-lupus-agnus;5;7;7;,;,;,;,;ponctuation;;;;;;;;;;;;;;;;;;virgule;;
+fables;l1;fable-01-lupus-agnus;5;8;8;quaeso;quaeso;je t’en prie;je t’en prie;verbe;verbes;;;;;indicatif;présent;active;1;singulier;;;;;;;;— incise;incise de politesse (valeur discursive);incise
+fables;l1;fable-01-lupus-agnus;5;9;9;,;,;,;,;ponctuation;;;;;;;;;;;;;;;;;;virgule;;
+fables;l1;fable-01-lupus-agnus;5;10;10;facere;facio;faire;faire;verbe;verbes;;;;;infinitif;présent;active;;;;;;;;;;;infinitif;infinitif complément de possum
+fables;l1;fable-01-lupus-agnus;5;11;11;quod;qui;ce que;ce que;pronom;accusatif;accusatif;singulier;neutre;;;;;;;;;relatif;;;;;;COD;
+fables;l1;fable-01-lupus-agnus;5;12;12;quereris;queror;tu reproches;tu reproches;verbe;verbes;;;;;indicatif;présent;déponent;2;singulier;;;;;;;;— V;verbe déponent (forme passive, sens actif);V
+fables;l1;fable-01-lupus-agnus;5;13;13;,;,;,;,;ponctuation;;;;;;;;;;;;;;;;;;virgule;;
+fables;l1;fable-01-lupus-agnus;5;14;13;lupe;lupus;ô loup;ô loup;nom;vocatif;vocatif;singulier;masculin;;;;;;;;;;;;;;apostrophe;;
+fables;l1;fable-01-lupus-agnus;5;15;14;?;?;?;?;ponctuation;;;;;;;;;;;;;;;;;;interrogation;;
+fables;l1;fable-01-lupus-agnus;5;16;15;A;a;de;de;préposition;;;;;;;;;;;;;;;;;;préposition régit ablatif;;
+fables;l1;fable-01-lupus-agnus;5;17;16;te;tu;de toi;de toi;pronom;ablatif;ablatif;singulier;;;;;;;;;;personnel;2;singulier;;;COI;;
+fables;l1;fable-01-lupus-agnus;5;18;17;decurrit;decuro;coule / descend;coule / descend;verbe;verbes;;;;;indicatif;présent;active;3;singulier;;;;;;;;— V;verbe noyau de la 2e proposition;V
+fables;l1;fable-01-lupus-agnus;5;19;18;ad;ad;vers;vers;préposition;;;;;;;;;;;;;;;;;;préposition régit accusatif;;
+fables;l1;fable-01-lupus-agnus;5;20;19;meos;meus;mes;mes;adjectif;accusatif;accusatif;pluriel;masculin;;;;;;;;;;;;;;épithète;;
+fables;l1;fable-01-lupus-agnus;5;21;20;haustus;haustus;gorgées / prises de boisson;gorgées / prises de boisson;nom;accusatif;accusatif;pluriel;masculin;;;;;;;;;;;;;;COI;;
+fables;l1;fable-01-lupus-agnus;5;22;21;liquor;liquor;liquide / eau;liquide / eau;nom;nominatif;nominatif;singulier;masculin;;;;;;;;;;;;;;sujet;;
+fables;l1;fable-01-lupus-agnus;5;23;22;';';';';';;ponctuation;;;;;;;;;;;;;;;;;;guillemet fermant
+fables;l1;fable-01-lupus-agnus;5;24;23;.;.;.;.;ponctuation;;;;;;;;;;;;;;;;;;point final (contrainte ligne);;
+fables;l1;fable-01-lupus-agnus;6;1;2;Repulsus;repello;repoussé;repoussé;participe;verbes;nominatif;singulier;masculin;;participe;parfait;passive;;;;;;;;;;— parfait;passive;accord avec ille
+fables;l1;fable-01-lupus-agnus;6;2;1;ille;ille;celui-là / lui;celui-là / lui;pronom;nominatif;nominatif;singulier;masculin;;;;;;;;;démonstratif;;;;;;sujet;
+fables;l1;fable-01-lupus-agnus;6;3;4;veritatis;veritas;de la vérité;de la vérité;nom;génitif;génitif;singulier;féminin;;;;;;;;;;;;;;complément_du_nom;;
+fables;l1;fable-01-lupus-agnus;6;4;3;viribus;vis;par la force;par la force;nom;ablatif;ablatif;pluriel;féminin;;;;;;;;;;;;;;CC_moyen;;
+fables;l1;fable-01-lupus-agnus;6;5;5;';';';';';;ponctuation;;;;;;;;;;;;;;;;;;guillemet ouvrant
+fables;l1;fable-01-lupus-agnus;6;6;6;Ante;ante;avant / il y a;avant / il y a;préposition;;;;;;;;;;;;;;;;;;préposition temporelle régit accusatif;;
+fables;l1;fable-01-lupus-agnus;6;7;7;hos;hic;ces;ces;adjectif;accusatif;accusatif;pluriel;masculin;;;;;;;;;;;;;;épithète;;
+fables;l1;fable-01-lupus-agnus;6;8;8;sex;sex;six;six;numéral;accusatif;accusatif;pluriel;masculin;;;;;;;;;;;;;;épithète;;
+fables;l1;fable-01-lupus-agnus;6;9;9;menses;mensis;mois;mois;nom;accusatif;accusatif;pluriel;masculin;;;;;;;;;;;;;;CC_temps;;
+fables;l1;fable-01-lupus-agnus;6;10;11;male;male;mal;mal;adverbe;;;;;;;;;;;;;;;;;;CC_maniere;;
+fables;l1;fable-01-lupus-agnus;6;11;10;';';';';';;ponctuation;;;;;;;;;;;;;;;;;;ponctuation citation
+fables;l1;fable-01-lupus-agnus;6;12;12;ait;aio;dit;dit;verbe;verbes;;;;;indicatif;présent;active;3;singulier;;;;;;;;— V;verbe introducteur;V
+fables;l1;fable-01-lupus-agnus;6;13;13;';';';';';;ponctuation;;;;;;;;;;;;;;;;;;guillemet ouvrant 2
+fables;l1;fable-01-lupus-agnus;6;14;14;dixisti;dico;tu as dit;tu as dit;verbe;verbes;;;;;indicatif;parfait;active;2;singulier;;;;;;;;— V;verbe de la citation;V
+fables;l1;fable-01-lupus-agnus;6;15;15;mihi;ego;à moi;à moi;pronom;datif;datif;singulier;;;;;;;;;;personnel;1;singulier;;;COI;;
+fables;l1;fable-01-lupus-agnus;6;16;16;';';';';';;ponctuation;;;;;;;;;;;;;;;;;;guillemet fermant
+fables;l1;fable-01-lupus-agnus;6;17;17;.;.;.;.;ponctuation;;;;;;;;;;;;;;;;;;point final;;
+fables;l1;fable-01-lupus-agnus;7;1;2;Respondit;respondeo;répondit;répondit;verbe;verbes;;;;;indicatif;parfait;active;3;singulier;;;;;;;;— V;verbe principal de parole;V
+fables;l1;fable-01-lupus-agnus;7;2;1;agnus;agnus;agneau;agneau;nom;nominatif;nominatif;singulier;masculin;;;;;;;;;;;;;;sujet;;
+fables;l1;fable-01-lupus-agnus;7;3;3;';';';';';;ponctuation;;;;;;;;;;;;;;;;;;guillemet ouvrant
+fables;l1;fable-01-lupus-agnus;7;4;4;Equidem;equidem;certes / en vérité;certes / en vérité;adverbe;;;;;;;;;;;;;;;;;;modalisateur;;
+fables;l1;fable-01-lupus-agnus;7;5;6;natus;nascor;né;né;participe;verbes;nominatif;singulier;masculin;;participe;parfait;passive;;;;;;;;;;— parfait;passive;attribut du sujet (moi sous-entendu)
+fables;l1;fable-01-lupus-agnus;7;6;5;non;non;ne… pas;ne… pas;adverbe;;;;;;;;;;;;;;;;;;negation;;
+fables;l1;fable-01-lupus-agnus;7;7;7;eram;sum;j’étais;j’étais;verbe;verbes;;;;;indicatif;imparfait;active;1;singulier;;;;;;;;— V;auxiliaire copule pour natus;V
+fables;l1;fable-01-lupus-agnus;7;8;8;';';';';';;ponctuation;;;;;;;;;;;;;;;;;;guillemet fermant
+fables;l1;fable-01-lupus-agnus;7;9;9;.;.;.;.;ponctuation;;;;;;;;;;;;;;;;;;point final;;
+fables;l1;fable-01-lupus-agnus;8;1;1;';';';';';;ponctuation;;;;;;;;;;;;;;;;;;guillemet ouvrant
+fables;l1;fable-01-lupus-agnus;8;2;2;Pater;pater;père;père;nom;vocatif;vocatif;singulier;masculin;;;;;;;;;;;;;;apostrophe;;
+fables;l1;fable-01-lupus-agnus;8;3;4;hercle;Hercules;par Hercule;par Hercule;interjection;;;;;;;;;;;;;;;;;;interjection;;
+fables;l1;fable-01-lupus-agnus;8;4;3;tuus;tuus;ton;ton;adjectif;vocatif;vocatif;singulier;masculin;positif;;;;;;;;;;;;;épithète;;
+fables;l1;fable-01-lupus-agnus;8;5;5;';';';';';;ponctuation;;;;;;;;;;;;;;;;;;guillemet fermant (segment 1)
+fables;l1;fable-01-lupus-agnus;8;6;7;ille;ille;celui-là / il;celui-là / il;pronom;nominatif;nominatif;singulier;masculin;;;;;;;;;démonstratif;;;;;;sujet;
+fables;l1;fable-01-lupus-agnus;8;7;8;inquit;inquam;dit;dit;verbe;verbes;;;;;indicatif;présent;active;3;singulier;;;;;;;;— V;formule d’incise (présent historique);V
+fables;l1;fable-01-lupus-agnus;8;8;6;';';';';';;ponctuation;;;;;;;;;;;;;;;;;;guillemet ouvrant (segment 2)
+fables;l1;fable-01-lupus-agnus;8;9;9;male;male;mal;mal;adverbe;;;;;;;;;;;;;;;;;;CC_maniere;;
+fables;l1;fable-01-lupus-agnus;8;10;10;dixit;dico;a dit;a dit;verbe;verbes;;;;;indicatif;parfait;active;3;singulier;;;;;;;;— V;verbe principal (accusation);V
+fables;l1;fable-01-lupus-agnus;8;11;11;mihi;ego;à moi;à moi;pronom;datif;datif;singulier;;;;;;;;;;personnel;1;singulier;;;COI;;
+fables;l1;fable-01-lupus-agnus;8;12;12;';';';';';;ponctuation;;;;;;;;;;;;;;;;;;guillemet fermant (segment 2)
+fables;l1;fable-01-lupus-agnus;8;13;13;.;.;.;.;ponctuation;;;;;;;;;;;;;;;;;;point final;;
+fables;l1;fable-01-lupus-agnus;9;1;1;Atque;atque;et alors / et;et alors / et;conjonction;;;;;;;;;;;;;;;;;;liaison;;
+fables;l1;fable-01-lupus-agnus;9;2;2;ita;ita;ainsi;ainsi;adverbe;;;;;;;;;;;;;;;;;;modalisateur;;
+fables;l1;fable-01-lupus-agnus;9;3;4;correptum;coripio;saisi / attrapé;saisi / attrapé;participe;accusatif;accusatif;singulier;masculin;;participe;parfait;passive;;;;;;;;;;— parfait — passive;COD sous-entendu (= agnum);participe épithète détachée
+fables;l1;fable-01-lupus-agnus;9;4;3;lacerat;lacero;déchire;déchire;verbe;verbes;;;;;indicatif;présent;active;3;singulier;;;;;;;;— V — verbe principal;sujet implicite = lupus;V
+fables;l1;fable-01-lupus-agnus;9;5;6;iniusta;iniustus;injuste;injuste;adjectif;ablatif;ablatif;singulier;féminin;positif;;;;;;;;;;;;;épithète;;
+fables;l1;fable-01-lupus-agnus;9;6;5;nece;nex;mort;mort;nom;ablatif;ablatif;singulier;féminin;;;;;;;;;;;;;;CC_moyen;;
+fables;l1;fable-01-lupus-agnus;9;7;7;.;.;.;.;ponctuation;;;;;;;;;;;;;;;;;;point final;;
+fables;l1;fable-01-lupus-agnus;10;1;1;Haec;hic;ceci, cela;ceci, cela;pronom;nominatif;nominatif;singulier;féminin;;;;;;; ;;; ;;;démonstratif;;;;;;;déterminant;
+fables;l1;fable-01-lupus-agnus;10;2;5;propter;propter;à cause de, en raison de;à cause de, en raison de;préposition;;;;;;;;;;;;;;;;;;;;;;;;préposition;;
+fables;l1;fable-01-lupus-agnus;10;3;6;illos;ille;celui-là (distant), ceux-là;celui-là (distant), ceux-là;pronom;accusatif;accusatif;pluriel;masculin;;;;;;; ;;; ;;;démonstratif;;;;;;;déterminant;
+fables;l1;fable-01-lupus-agnus;10;4;3;scripta;scribo;écrit;écrit;participe;nominatif;nominatif;singulier;féminin;;participe;parfait;passif;;;;;;;;;;PPP accordé avec fabula;attribut (parfait passif);
+fables;l1;fable-01-lupus-agnus;10;5;4;est;sum;être;être;verbe;verbe;;;;;indicatif;présent;actif;3;singulier;;;;;;;;auxiliaire du parfait passif (scripta est);V
+fables;l1;fable-01-lupus-agnus;10;6;7;homines;homo;homme, être humain;homme, être humain;nom;accusatif;accusatif;pluriel;masculin;;;;;;;;;;;;;;;;;;;;complément_prep;;
+fables;l1;fable-01-lupus-agnus;10;7;2;fabula;fabula;récit, fable, histoire;fable;nom;nominatif;nominatif;singulier;féminin;;;;;;;;;;;;;;;;;;;;sujet;;
+fables;l1;fable-01-lupus-agnus;10;8;8;qui;qui;qui, lequel;qui, lequel;pronom;nominatif;nominatif;pluriel;masculin;;;;;;; ;;;relatif;;;;;;;sujet;
+fables;l1;fable-01-lupus-agnus;10;9;11;fictis;fingo;feindre, inventer;feint, inventé;participe;ablatif;ablatif;pluriel;féminin;;participe;parfait;passif;;;;;;;;;;PPP adjectival (accord avec causis);épithète;
+fables;l1;fable-01-lupus-agnus;10;10;12;causis;causa;cause, motif, prétexte;cause, motif, prétexte;nom;ablatif;ablatif;pluriel;féminin;;;;;;;;;;;;;;;;;;;;CC_moyen;;
+fables;l1;fable-01-lupus-agnus;10;11;10;innocentes;innocens;innocent, inoffensif;innocent, inoffensif;adjectif;accusatif;accusatif;pluriel;masculin;positif;;;;;;;;;;;;;;;;;;COD;;
+fables;l1;fable-01-lupus-agnus;10;12;9;opprimunt;opprimo;accabler, écraser, opprimer;accabler, écraser, opprimer;verbe;verbe;;;;;indicatif;présent;actif;3;pluriel;;;;;;;;verbe de la relative;V
+fables;l1;fable-01-lupus-agnus;10;13;13;.;.;.;.;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;point final;;
+
+

@@ -1,0 +1,39 @@
+{# /Users/mat/Desktop/latin_site_v2/templates/v2/deck.html — V1.0 (OPTIONNEL) #}
+{% extends "v2/base.html" %}
+
+{% block title %}Deck{% endblock %}
+{% block brand_subtitle %}Paramètres SRS{% endblock %}
+{% block body_class %}is-user{% endblock %}
+
+{% block top_actions %}
+  <a class="btn" href="{{ url_for('v2_user_home') }}">Espace utilisateur</a>
+  <a class="btn" href="{{ url_for('v2_review') }}">Révision</a>
+  <a class="btn" href="{{ url_for('v2_cards') }}">Cartes</a>
+{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="card-head">
+    <div>
+      <div class="card-title">Deck</div>
+      <div class="card-subtle">Paramètres de révision.</div>
+    </div>
+  </div>
+
+  <form method="post" action="{{ url_for('v2_deck_save') }}" style="margin-top:12px; display:grid; gap:12px; max-width:520px;">
+    <label class="field">
+      <div class="hint subtle">Nouvelles cartes / jour</div>
+      <input class="input" type="number" name="new_per_day" value="{{ settings.new_per_day or 10 }}" min="0" max="200">
+    </label>
+
+    <label class="field">
+      <div class="hint subtle">Révisions max / jour</div>
+      <input class="input" type="number" name="reviews_per_day" value="{{ settings.reviews_per_day or 50 }}" min="0" max="1000">
+    </label>
+
+    <div>
+      <button class="btn" type="submit">Sauver</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

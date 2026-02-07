@@ -1,0 +1,36 @@
+{# /Users/mat/Desktop/latin_site_v2/templates/v2/home.html
+  HOME — PUBLIC (ULTRA MINIMAL)
+  Texte : 2 lignes + Mine/Forge/Trésor. Logo = centre.
+#}
+{% extends "v2/base.html" %}
+
+{% block title %}Latin Study{% endblock %}
+{% block brand_subtitle %}Latin Study{% endblock %}
+{% block body_class %}is-landing{% endblock %}
+
+{% block top_actions %}
+ <a class="btn primary" href="{{ url_for('v2_login') }}">Se connecter</a>
+{% endblock %}
+
+{% block content %}
+
+<section class="landing">
+ <section class="card landing-hero home-min">
+   <div class="home-min-inner">
+
+     <div class="home-min-title">Moteur d’étude des langues anciennes</div>
+     <div class="home-min-sub">Mine → Forge → Trésor</div>
+
+     <a href="{{ url_for('v2_login') }}" class="home-logoLink" aria-label="Se connecter">
+      <img
+        src="{{ url_for('static', filename='v2/img/logo.png') }}"
+        alt="Latin Study"
+        class="home-logo"
+      >
+    </a>
+
+   </div>
+ </section>
+</section>
+
+{% endblock %}

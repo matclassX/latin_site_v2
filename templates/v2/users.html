@@ -1,0 +1,54 @@
+{# templates/v2/login.html — SWITCH USER (V1) #}
+{% extends "v2/base.html" %}
+
+{% block title %}Connexion{% endblock %}
+{% block brand_subtitle %}Connexion{% endblock %}
+{% block body_class %}is-login{% endblock %}
+
+{% block top_actions %}
+  <a class="btn" href="{{ url_for('v2_home') }}">Retour</a>
+{% endblock %}
+
+{% block content %}
+
+<section class="card" style="padding:16px;">
+  <div class="card-head">
+    <div class="card-title">Choisir un utilisateur</div>
+    <div class="card-subtle">Prototype : sélection / création de profil.</div>
+  </div>
+
+  <form method="post" action="{{ url_for('v2_login') }}" style="margin-top:12px; display:grid; gap:10px; max-width:520px;">
+    <label class="subtle">Utilisateur existant</label>
+    <select class="input" name="user_id">
+      {% for u in users %}
+        <option value="{{ u.id }}" {% if active_user_id == u.id %}selected{% endif %}>
+          {{ u.slug }}{% if u.name %} — {{ u.name }}{% endif %}{% if not u.is_active %} (inactif){% endif %}
+        </option>
+      {% endfor %}
+    </select>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn primary" type="submit" name="action" value="select">Entrer</button>
+      <a class="btn" href="{{ url_for('v2_home') }}">Annuler</a>
+      {% if is_admin %}
+        <a class="btn" href="{{ url_for('v2_admin_users') }}">Administration</a>
+      {% endif %}
+    </div>
+  </form>
+
+  <hr style="margin:16px 0; border:0; border-top:1px solid rgba(255,255,255,.08);">
+
+  <form method="post" action="{{ url_for('v2_login') }}" style="display:grid; gap:10px; max-width:520px;">
+    <label class="subtle">Créer un nouvel utilisateur</label>
+    <input class="input" type="text" name="slug" placeholder="slug (ex: mat, eleve1, demo)" spellcheck="false">
+    <input class="input" type="text" name="name" placeholder="nom (optionnel)" spellcheck="false">
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn" type="submit" name="action" value="create">Créer & entrer</button>
+    </div>
+
+    <div class="hint subtle">Email auto : slug@local. (Tu pourras remplacer par une auth réelle plus tard.)</div>
+  </form>
+</section>
+
+{% endblock %}

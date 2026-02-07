@@ -1,0 +1,401 @@
+/* /Users/mat/Desktop/latin_site_v2/static/v2/css/cards.css — CARDS — V2.2 (CLEAN FLIP)
+   Objectif: collection “fétiche” sans kitsch, flip stable (pas de bleed texte).
+*/
+
+.is-cards{
+  --c-stroke: rgba(255,255,255,.12);
+  --c-stroke2: rgba(255,255,255,.08);
+  --c-surface: rgba(255,255,255,.028);
+  --c-surface2: rgba(255,255,255,.016);
+  --c-shadow: 0 18px 46px rgba(0,0,0,.40);
+  --c-shadow2: 0 10px 26px rgba(0,0,0,.30);
+  --c-r1: calc(var(--radius, 16px) - 2px);
+  --c-r2: calc(var(--radius, 16px) - 6px);
+}
+
+/* =========================
+   HERO
+   ========================= */
+.is-cards .c-hero{
+  padding: 16px;
+  border: 1px solid var(--c-stroke);
+  border-radius: var(--c-r1);
+  box-shadow: var(--c-shadow);
+  background:
+    radial-gradient(1100px 420px at 18% -20%, rgba(255,255,255,.06), transparent 60%),
+    radial-gradient(900px 520px at 86% 10%, rgba(255,255,255,.04), transparent 58%),
+    linear-gradient(180deg, var(--c-surface), var(--c-surface2));
+  backdrop-filter: blur(6px);
+}
+
+.is-cards .c-hero__head{
+  display:flex;
+  justify-content: space-between;
+  align-items:flex-start;
+  gap: 14px;
+}
+@media (max-width: 980px){
+  .is-cards .c-hero__head{ flex-direction: column; }
+}
+
+.is-cards .c-hero .card-title{
+  font-weight: 900;
+  letter-spacing: .2px;
+  text-shadow: 0 1px 0 rgba(0,0,0,.35);
+}
+.is-cards .c-hero .card-subtle{ color: rgba(238,242,255,.76); max-width: 78ch; }
+
+.is-cards .c-divider{
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent);
+  margin: 14px 0;
+}
+
+/* =========================
+   METRICS
+   ========================= */
+.is-cards .c-metrics{
+  display:flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  text-align: right;
+}
+.is-cards .c-metric{
+  padding: 10px 12px;
+  border: 1px solid var(--c-stroke2);
+  border-radius: var(--c-r2);
+  background: linear-gradient(180deg, rgba(255,255,255,.030), rgba(255,255,255,.018));
+  box-shadow: var(--c-shadow2);
+  min-width: 140px;
+}
+.is-cards .c-metric__k{
+  font-size: 12px;
+  color: var(--muted, rgba(238,242,255,.68));
+  letter-spacing: .18px;
+}
+.is-cards .c-metric__v{
+  margin-top: 2px;
+  font-weight: 900;
+  letter-spacing: .3px;
+  color: rgba(238,242,255,.95);
+}
+
+/* =========================
+   TOOLS
+   ========================= */
+.is-cards .c-tools{
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--c-stroke);
+  border-radius: var(--c-r1);
+  box-shadow: var(--c-shadow2);
+  background: linear-gradient(180deg, rgba(255,255,255,.020), rgba(255,255,255,.012));
+  backdrop-filter: blur(6px);
+}
+.is-cards .c-tools__row{
+  display:flex;
+  gap: 10px;
+  align-items:center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.is-cards .c-search{
+  display:flex;
+  gap: 8px;
+  align-items:center;
+  flex-wrap: wrap;
+}
+.is-cards .c-search__input{ min-width: 260px; }
+.is-cards .c-tools__meta{ white-space: nowrap; }
+
+/* =========================
+   GRID
+   ========================= */
+.is-cards .c-list{
+  margin-top: 12px;
+  padding: 16px;
+}
+
+.is-cards .c-grid{
+  display:grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, minmax(240px, 1fr));
+}
+@media (max-width: 1100px){
+  .is-cards .c-grid{ grid-template-columns: repeat(2, minmax(240px, 1fr)); }
+}
+@media (max-width: 740px){
+  .is-cards .c-grid{ grid-template-columns: 1fr; }
+}
+
+/* =========================
+   CARD ITEM
+   ========================= */
+.is-cards .c-card{
+  border: 1px solid var(--c-stroke2);
+  border-radius: var(--c-r2);
+  background: linear-gradient(180deg, rgba(255,255,255,.020), rgba(255,255,255,.012));
+  box-shadow: 0 12px 20px rgba(0,0,0,.22);
+  overflow: hidden;
+  padding: 12px;
+  display:flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+
+/* filet “rare/collection” */
+.is-cards .c-card::before{
+  content:"";
+  position:absolute;
+  left:0; top:0; bottom:0;
+  width: 3px;
+  background: rgba(255,255,255,.10);
+}
+
+@media (hover:hover){
+  .is-cards .c-card:hover{
+    border-color: rgba(255,255,255,.14);
+    transform: translateY(-1px);
+    transition: transform .12s ease, border-color .12s ease;
+  }
+}
+
+.is-cards .c-card__top{
+  display:flex;
+  align-items:flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.is-cards .c-front__name{
+  font-weight: 950;
+  letter-spacing: .2px;
+  color: rgba(238,242,255,.95);
+}
+.is-cards .c-front__key{
+  margin-top: 2px;
+  font-size: 12px;
+  color: rgba(238,242,255,.62);
+  letter-spacing: .2px;
+}
+
+.is-cards .c-badges{
+  display:flex;
+  gap: 8px;
+  align-items:center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* Rows */
+.is-cards .c-card__mid{
+  display:grid;
+  gap: 6px;
+  padding-top: 2px;
+}
+.is-cards .c-row{
+  display:flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.is-cards .c-k{
+  font-size: 12px;
+  color: rgba(238,242,255,.62);
+  letter-spacing: .2px;
+}
+.is-cards .c-v{ text-align: right; }
+
+/* Bottom */
+.is-cards .c-card__bot{
+  display:flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+
+/* Empty */
+.is-cards .c-empty{
+  padding: 16px;
+  border: 1px dashed rgba(255,255,255,.16);
+  border-radius: var(--c-r2);
+  background: rgba(255,255,255,.015);
+}
+.is-cards .c-empty__title{ font-weight: 900; margin-bottom: 6px; }
+.is-cards .c-empty__cta{ display:flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+
+/* Chip variations */
+.is-cards .c-chip{ text-transform: lowercase; }
+
+/* =========================
+   FLIP (UNIQUE, CLEAN)
+   IMPORTANT: pas de doublons, pas de flip sur .c-flip
+   ========================= */
+
+/* clic + focus */
+.is-cards .c-card--flip{ cursor: pointer; }
+.is-cards .c-card:focus-visible{
+  outline: 2px solid rgba(120,160,255,.9);
+  outline-offset: 3px;
+}
+
+/* conteneur: perspective + isolation -> empêche le texte dessous de “traverser” */
+.is-cards .c-flip{
+  margin-top: 6px;
+  border-radius: var(--c-r2);
+  border: 1px solid rgba(255,255,255,.08);
+  background: rgba(0,0,0,.22);
+  overflow: hidden;
+
+  perspective: 1200px;
+  isolation: isolate;
+}
+
+/* le SEUL élément qui tourne */
+.is-cards .c-flip-inner{
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  transform-style: preserve-3d;
+  transition: transform .28s ease;
+  will-change: transform;
+}
+
+.is-cards .c-card.is-flipped .c-flip-inner{
+  transform: rotateY(180deg);
+}
+
+/* faces */
+.is-cards .c-face{
+  position: absolute;
+  inset: 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+
+  /* fond sur les faces -> empêche transparence pendant flip */
+  background: rgba(0,0,0,.22);
+  transform: translateZ(0);
+}
+
+.is-cards .c-face--back{
+  transform: rotateY(180deg) translateZ(0);
+}
+
+/* image */
+.is-cards .c-img{
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* carte entière, pas crop */
+  display:block;
+  opacity: .96;
+}
+
+/* fallback texte (si back png absent / 404) */
+.is-cards .c-back-fallback{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,.020), rgba(255,255,255,.012));
+}
+.is-cards .c-back-title{
+  font-weight: 950;
+  letter-spacing: .2px;
+}
+.is-cards .c-back-meta{
+  color: rgba(238,242,255,.72);
+}
+/* =========================================================
+   Card Zoom Overlay (Cards page)
+   ========================================================= */
+
+   .cardZoom{
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    background: rgba(0,0,0,.62);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .cardZoom.is-open{ display:flex; }
+  
+  .cardZoom__panel{
+    position: relative;
+    width: min(860px, 94vw);
+    max-height: 88vh;
+    border-radius: 22px;
+    border: 1px solid rgba(255,255,255,.14);
+    background: rgba(10,12,18,.86);
+    box-shadow: 0 40px 120px rgba(0,0,0,.65);
+    overflow: hidden;
+  }
+  
+  .cardZoom__close{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.06);
+    color: rgba(238,242,255,.92);
+    cursor: pointer;
+    display:grid;
+    place-items:center;
+  }
+  .cardZoom__close:hover{ background: rgba(255,255,255,.10); }
+  
+  .cardZoom__head{
+    padding: 16px 18px 0 18px;
+    display:flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .cardZoom__title{
+    font-size: 22px;
+    font-weight: 650;
+    color: rgba(238,242,255,.92);
+  }
+  .cardZoom__meta{
+    font-size: 12px;
+    color: rgba(238,242,255,.62);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 55%;
+  }
+  
+  .cardZoom__inner{
+    padding: 18px;
+    display: grid;
+    place-items: center;
+  }
+  
+  .cardZoom__inner img{
+    max-width: 100%;
+    max-height: 70vh;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,.10);
+    background: rgba(255,255,255,.03);
+  }
+  
+  .cardZoom__hint{
+    padding: 0 18px 14px 18px;
+    color: rgba(238,242,255,.55);
+    font-size: 12px;
+    letter-spacing: .02em;
+  }
+  

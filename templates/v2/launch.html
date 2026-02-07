@@ -1,0 +1,278 @@
+{# /Users/mat/Desktop/latin_site_v2/templates/v2/launch.html — V4.1 “SINGLE PICKER” — V2.0 (clean)
+  Objectif : 1 seule page pour naviguer dans le contenu.
+  - Sélecteur 4 niveaux (auteur/oeuvre/partie/paragraphe)
+  - Liste de phrases + CTA Étudier
+  - “Reprendre” si resume_phrase_id
+  - ACCÉLÉRATEUR SUPPRIMÉ (trop lourd)
+#}
+
+{% extends "v2/base.html" %}
+
+{% block title %}Launcher{% endblock %}
+{% block page_tag %}Launcher{% endblock %}
+{% block body_class %}is-launch{% endblock %}
+
+{% block head %}
+ <link rel="stylesheet" href="{{ url_for('static', filename='v2/css/launch.css') }}">
+{% endblock %}
+
+{% block top_actions %}
+ <a class="btn" href="{{ url_for('v2_home') }}">Accueil</a>
+ <a class="btn" href="{{ url_for('v2_login') }}">Changer d’utilisateur</a>
+ <a class="btn" href="{{ url_for('v2_logout') }}">Logout</a>
+{% endblock %}
+
+{% block content %}
+
+{# ===== HERO ===== #}
+<section class="card l-hero">
+ <div class="l-hero__head">
+   <div class="l-hero__title">
+     <div class="card-title">Launcher</div>
+     <div class="card-subtle">Choisis ton contenu en <strong>1 écran</strong>. Zéro pages fantômes.</div>
+   </div>
+
+   <div class="l-metrics" aria-label="Indicateurs">
+     <div class="l-metric">
+       <div class="l-metric__k">Compte</div>
+       <div class="l-metric__v">{{ active_user_slug if active_user_slug is defined else 'default' }}</div>
+     </div>
+     <div class="l-metric">
+       <div class="l-metric__k">Cartes dues</div>
+       <div class="l-metric__v">{{ due_count if due_count is defined else 0 }}</div>
+     </div>
+   </div>
+ </div>
+
+ <div class="l-divider" role="presentation"></div>
+
+</section>
+
+
+{# ===== PICKER + PHRASES ===== #}
+<section class="card l-panel">
+ <div class="card-head">
+   <div class="card-title">Choisir contenu</div>
+   <div class="card-subtle">Auteur → Œuvre → Partie → Paragraphe → Phrase.</div>
+ </div>
+
+ {% set sa = selected_author_id if selected_author_id is defined else (author_id if author_id is defined else None) %}
+ {% set sw = selected_work_id if selected_work_id is defined else (work_id if work_id is defined else None) %}
+ {% set sp = selected_part_id if selected_part_id is defined else (part_id if part_id is defined else None) %}
+ {% set sg = selected_paragraph_id if selected_paragraph_id is defined else (paragraph_id if paragraph_id is defined else None) %}
+
+ <div class="l-grid">
+   <div>
+     <label class="mini-label" for="pickAuthor">Auteur</label>
+     <select id="pickAuthor" class="select">
+       <option value="">—</option>
+       {% for a in (authors if authors is defined else []) %}
+         <option value="{{ a.id }}" {% if sa and a.id == sa %}selected{% endif %}>{{ a.name }}</option>
+       {% endfor %}
+     </select>
+   </div>
+
+   <div>
+     <label class="mini-label" for="pickWork">Œuvre</label>
+     <select id="pickWork" class="select" {% if not sa %}disabled{% endif %}>
+       <option value="">—</option>
+       {% for w in (works if works is defined else []) %}
+         <option value="{{ w.id }}" {% if sw and w.id == sw %}selected{% endif %}>{{ w.title }}</option>
+       {% endfor %}
+     </select>
+   </div>
+
+   <div>
+     <label class="mini-label" for="pickPart">Partie</label>
+     <select id="pickPart" class="select" {% if not sw %}disabled{% endif %}>
+       <option value="">—</option>
+       {% for p in (parts if parts is defined else []) %}
+         <option value="{{ p.id }}" {% if sp and p.id == sp %}selected{% endif %}>{{ p.title }}</option>
+       {% endfor %}
+     </select>
+   </div>
+
+   <div>
+     <label class="mini-label" for="pickParagraph">Paragraphe</label>
+     <select id="pickParagraph" class="select" {% if not sp %}disabled{% endif %}>
+       <option value="">—</option>
+       {% for g in (paragraphs if paragraphs is defined else []) %}
+         <option value="{{ g.id }}" {% if sg and g.id == sg %}selected{% endif %}>{{ g.title }}</option>
+       {% endfor %}
+     </select>
+   </div>
+ </div>
+
+ <div class="l-hint hint subtle">
+   Change un niveau : la sélection aval est réinitialisée (comportement “normal”).
+ </div>
+
+ <div class="l-divider" role="presentation"></div>
+
+ <div class="card-head">
+   <div class="card-title">Phrases</div>
+   <div class="card-subtle">Clique “Étudier” sur une phrase.</div>
+ </div>
+
+ {% set _phrases = phrases if phrases is defined else [] %}
+ {% if _phrases and _phrases|length > 0 %}
+  <div class="l-phraseRail" role="list" aria-label="Phrases (cliquer un numéro pour étudier)">
+    {% for ph in _phrases %}
+      {# label court #}
+      {% set n = ph.n if ph.n is defined else loop.index %}
+      {# tooltip = phrase entière (échappée), et on évite les attributs énormes #}
+      {% set tip = (ph.content if ph.content is defined else '')|trim %}
+      {% set tip = tip[:220] ~ ('…' if tip|length > 220 else '') %}
+
+      <a
+        role="listitem"
+        class="l-phDot"
+        href="{{ url_for('v2_study', phrase_id=ph.id) }}"
+        aria-label="Étudier la phrase {{ n }}"
+        data-tip="{{ tip|e }}"
+      >{{ n }}</a>
+    {% endfor %}
+  </div>
+
+  <div class="l-railHint hint subtle">
+    Survole (ou focus clavier) un numéro pour voir la phrase. Clique pour <strong>Étudier</strong>.
+  </div>
+{% else %}
+  <div class="l-empty hint">
+    Aucune phrase à afficher. Sélectionne un paragraphe.
+  </div>
+{% endif %}
+</section>
+
+<div id="phraseTip" class="l-tip" role="tooltip" aria-hidden="true"></div>
+
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script>
+    (function () {
+      "use strict";
+
+      // ---------- Helpers ----------
+      const qs = (params) => {
+        const u = new URL(window.location.href);
+        u.search = "";
+        Object.entries(params).forEach(([k, v]) => {
+          if (v !== null && v !== undefined && String(v).length) {
+            u.searchParams.set(k, String(v));
+          }
+        });
+        return u.pathname + (u.searchParams.toString() ? "?" + u.searchParams.toString() : "");
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      // ---------- Picker cascade ----------
+      const pickAuthor = $("pickAuthor");
+      const pickWork = $("pickWork");
+      const pickPart = $("pickPart");
+      const pickParagraph = $("pickParagraph");
+
+      if (pickAuthor) {
+        pickAuthor.addEventListener("change", () => {
+          window.location.href = qs({ author_id: pickAuthor.value || "" });
+        });
+      }
+
+      if (pickWork) {
+        pickWork.addEventListener("change", () => {
+          window.location.href = qs({
+            author_id: pickAuthor ? (pickAuthor.value || "") : "",
+            work_id: pickWork.value || ""
+          });
+        });
+      }
+
+      if (pickPart) {
+        pickPart.addEventListener("change", () => {
+          window.location.href = qs({
+            author_id: pickAuthor ? (pickAuthor.value || "") : "",
+            work_id: pickWork ? (pickWork.value || "") : "",
+            part_id: pickPart.value || ""
+          });
+        });
+      }
+
+      if (pickParagraph) {
+        pickParagraph.addEventListener("change", () => {
+          window.location.href = qs({
+            author_id: pickAuthor ? (pickAuthor.value || "") : "",
+            work_id: pickWork ? (pickWork.value || "") : "",
+            part_id: pickPart ? (pickPart.value || "") : "",
+            paragraph_id: pickParagraph.value || ""
+          });
+        });
+      }
+
+      // ---------- Tooltip phrases (fixed, anti-clipping) ----------
+      const tip = document.getElementById("phraseTip");
+      const dots = Array.from(document.querySelectorAll(".l-phDot[data-tip]"));
+
+      if (!tip || dots.length === 0) return;
+
+      const show = (el) => {
+        const txt = (el.getAttribute("data-tip") || "").trim();
+        if (!txt) return;
+        tip.textContent = txt;
+        tip.classList.add("is-on");
+        tip.setAttribute("aria-hidden", "false");
+      };
+
+      const hide = () => {
+        tip.classList.remove("is-on");
+        tip.setAttribute("aria-hidden", "true");
+        tip.style.transform = "translate(-9999px, -9999px)";
+      };
+
+      const place = (clientX, clientY) => {
+        const pad = 12;
+        const w = tip.offsetWidth || 320;
+        const h = tip.offsetHeight || 80;
+
+        let x = clientX + 14;
+        let y = clientY - h - 14;
+
+        const maxX = window.innerWidth - w - pad;
+        const maxY = window.innerHeight - h - pad;
+
+        if (x > maxX) x = Math.max(pad, maxX);
+        if (y < pad) y = Math.min(maxY, clientY + 18);
+
+        tip.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+      };
+
+      dots.forEach((el) => {
+        el.addEventListener("mouseenter", (ev) => {
+          show(el);
+          place(ev.clientX, ev.clientY);
+        });
+
+        el.addEventListener("mousemove", (ev) => {
+          place(ev.clientX, ev.clientY);
+        });
+
+        el.addEventListener("mouseleave", hide);
+
+        // clavier: tooltip au focus, positionné au-dessus du dot
+        el.addEventListener("focus", () => {
+          show(el);
+          const r = el.getBoundingClientRect();
+          place(Math.round(r.left + r.width / 2), Math.round(r.top));
+        });
+
+        el.addEventListener("blur", hide);
+      });
+
+      // sécurité: scroll/resize -> hide
+      window.addEventListener("scroll", hide, { passive: true });
+      window.addEventListener("resize", hide);
+    })();
+  </script>
+{% endblock %}
+

@@ -1,0 +1,85 @@
+{% extends "v2/base.html" %}
+
+{% block title %}Parties — {{ work.title }}{% endblock %}
+
+{% block top_actions %}
+    {# Retour vers l’auteur #}
+    <a class="btn" href="{{ url_for('v2_works', author_id=author.id) }}">← Œuvres</a>
+{% endblock %}
+
+{% block content %}
+
+<div class="stack">
+    <div>
+        <div class="kicker">Bibliothèque</div>
+
+        <div class="row">
+            <div>
+                <h1 class="h1">Parties</h1>
+
+                {# Header compact (remplace le texte vertical) #}
+                <div class="page-meta">
+                    <div class="meta-line">
+                        <span class="meta-k">Auteur</span>
+                        <span class="meta-v">{{ author.name }}</span>
+                    </div>
+
+                    <div class="meta-chips">
+                        <span class="chip chip-static">Œuvre</span>
+                        <span class="chip chip-strong">{{ work.title }}</span>
+
+                        {# Robuste : work.slug peut ne pas exister selon le schéma #}
+                        {% if work.slug is defined and work.slug %}
+                            <span class="chip chip-muted">{{ work.slug }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="inline-actions">
+                {# Actions futures : stats, import, etc. #}
+                {# <a class="btn btn-primary" href="#">Importer</a> #}
+            </div>
+        </div>
+    </div>
+
+    <hr class="sep">
+
+    {# Construction des items pour shared/_card_list.html (inchangé) #}
+    {% set items = [] %}
+    {% for p in parts %}
+        {% set meta_text = "" %}
+        {% if p.paragraphs_count is defined and p.paragraphs_count %}
+            {% set meta_text = p.paragraphs_count ~ " paragraphes" %}
+        {% elif p.slug is defined and p.slug %}
+            {% set meta_text = p.slug %}
+        {% endif %}
+
+        {% if p.n is defined and p.n is not none %}
+            {% set sub = "Partie " ~ p.n %}
+        {% else %}
+            {% set sub = "Partie" %}
+        {% endif %}
+
+        {% set _ = items.append({
+            "title": p.title,
+            "subtitle": sub,
+            "meta": meta_text,
+            "badge": "Partie",
+            "url": url_for("v2_paragraphs", part_id=p.id)
+        }) %}
+    {% endfor %}
+
+    {% if items|length == 0 %}
+        <div class="panel">
+            <div class="h2">Aucune partie</div>
+            <p class="lead" style="margin:0;">
+                Cette œuvre ne contient encore aucune partie dans la base V2.
+            </p>
+        </div>
+    {% else %}
+        {% include "shared/_card_list.html" %}
+    {% endif %}
+</div>
+
+{% endblock %}

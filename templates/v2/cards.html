@@ -1,0 +1,202 @@
+{# /Users/mat/Desktop/latin_site_v2/templates/v2/cards.html — V2.1 (COLLECTION + FLIP) #}
+{% extends "v2/base.html" %}
+
+{% block title %}Cartes{% endblock %}
+{% block page_tag %}Cartes & Collection{% endblock %}
+{% block body_class %}is-cards{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='v2/css/cards.css') }}">
+{% endblock %}
+
+{% block top_actions %}
+  <a class="btn" href="{{ url_for('v2_user_home') }}">Atelier personnel</a>
+
+ 
+  <a class="btn" href="{{ url_for('v2_launch') }}">Launcher</a>
+{% endblock %}
+
+{% block content %}
+
+{# ===== HERO ===== #}
+<section class="card c-hero">
+  <div class="c-hero__head">
+    <div class="c-hero__title">
+      <div class="card-title">Collection</div>
+      <div class="card-subtle">Ta mémoire visible : cartes stockées, états SRS, révisions.</div>
+    </div>
+
+    <div class="c-metrics" aria-label="Indicateurs">
+      <div class="c-metric">
+        <div class="c-metric__k">Total</div>
+        <div class="c-metric__v">{{ total or 0 }}</div>
+      </div>
+      <div class="c-metric">
+        <div class="c-metric__k">Due</div>
+        <div class="c-metric__v">{{ due_count if due_count is not none else 0 }}</div>
+      </div>
+      <div class="c-metric">
+        <div class="c-metric__k">Filtre</div>
+        <div class="c-metric__v">{{ (flt or 'all') }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="c-divider" role="presentation"></div>
+
+  
+</section>
+
+
+{# ===== OUTILS ===== #}
+<section class="card c-tools">
+  <div class="c-tools__row">
+    <form class="c-search" method="get" action="{{ url_for('v2_cards') }}">
+      <input class="input c-search__input" type="search" name="q"
+             placeholder="Rechercher (lemme, mot…)" value="{{ q or '' }}">
+      <button class="btn" type="submit">Chercher</button>
+      {% if q %}
+        <a class="btn btn-ghost" href="{{ url_for('v2_cards', flt=flt) }}">Reset</a>
+      {% endif %}
+    </form>
+
+    <nav class="seg c-seg" aria-label="Filtre">
+      <a class="seg-btn {% if (flt or 'all')=='all' %}is-active{% endif %}"
+         href="{{ url_for('v2_cards', q=q, flt='all') }}">Toutes</a>
+      <a class="seg-btn {% if flt=='new' %}is-active{% endif %}"
+         href="{{ url_for('v2_cards', q=q, flt='new') }}">Nouvelles</a>
+      <a class="seg-btn {% if flt=='learning' %}is-active{% endif %}"
+         href="{{ url_for('v2_cards', q=q, flt='learning') }}">En cours</a>
+      <a class="seg-btn {% if flt=='mature' %}is-active{% endif %}"
+         href="{{ url_for('v2_cards', q=q, flt='mature') }}">Matures</a>
+    </nav>
+
+    <div class="c-tools__meta hint subtle">
+      {% if q %}Recherche : <strong>{{ q }}</strong> · {% endif %}
+      Total : <strong>{{ total or 0 }}</strong>
+      {% if due_count is not none %} — Due : <strong>{{ due_count }}</strong>{% endif %}
+    </div>
+  </div>
+</section>
+
+
+{# ===== LISTE / GRILLE ===== #}
+<section class="card c-list">
+  {% if cards and cards|length > 0 %}
+
+    <div class="c-grid" role="list">
+      {% for c in cards %}
+        {% set state = (c.state or 'new') %}
+        {% set key = (c.key or c.slug or '')|lower %}
+
+        {# front: DB si possible #}
+        {% if c.front_asset %}
+          {% set front_url = url_for('static', filename=c.front_asset) %}
+        {% else %}
+          {# fallback: try v2/img/<key>.png #}
+          {% set front_url = url_for('static', filename='v2/img/' ~ key ~ '.png') %}
+        {% endif %}
+        
+        {# back: DB-derived si possible, sinon fallback #}
+        {% if c.back_asset %}
+          {% set back_url = url_for('static', filename=c.back_asset) %}
+        {% else %}
+          {% set back_url = url_for('static', filename='v2/img/' ~ key ~ '_b.png') %}
+        {% endif %}
+        
+        <article class="c-card c-card--{{ state|lower }} c-card--flip"
+                 role="listitem"
+                 tabindex="0"
+                 data-card-key="{{ key }}"
+                 data-front="{{ front_url }}"
+                 data-back="{{ back_url }}"
+                 aria-label="Carte {{ c.front or c.lexeme_key }}">
+
+          <div class="c-card__top">
+            <div class="c-front">
+              <div class="c-front__name">{{ c.front or c.lexeme_key }}</div>
+              <div class="c-front__key">{{ c.lexeme_key }}</div>
+            </div>
+
+            <div class="c-badges">
+              <span class="chip c-chip c-chip--{{ state|lower }}">{{ state }}</span>
+              {% if c.due_at %}
+                <span class="pill c-pill">due</span>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="c-flip" aria-hidden="true">
+            <div class="c-flip-inner">
+              <div class="c-face c-face--front">
+                <img class="c-img" src="{{ front_url }}" alt="Front {{ key }}" loading="lazy">
+              </div>
+          
+              <div class="c-face c-face--back">
+                <img class="c-img c-back-img" data-src="{{ back_url }}" alt="Back {{ key }}" loading="lazy">
+                <div class="c-back-fallback" hidden>
+                  
+              </div>
+            </div>
+          </div>
+          
+          
+          <div class="c-card__mid">
+            <div class="c-row">
+              <div class="c-k">Due</div>
+              <div class="c-v subtle">{{ c.due_at or '—' }}</div>
+            </div>
+            <div class="c-row">
+              <div class="c-k">Stats</div>
+              <div class="c-v subtle">reps: {{ c.reps or 0 }} · lapses: {{ c.lapses or 0 }}</div>
+            </div>
+          </div>
+
+          <div class="c-card__bot">
+            <button class="btn btn-ghost js-card-zoom" type="button">Zoom</button>
+            <a class="btn btn-ghost" href="{{ url_for('v2_review') }}">Réviser</a>
+          </div>
+          
+        </article>
+      {% endfor %}
+    </div>
+
+  {% else %}
+    <div class="c-empty hint subtle">
+      <div class="c-empty__title">Aucune carte stockée pour l’instant.</div>
+      <div class="c-empty__text">
+        Va dans <strong>Étude</strong> et clique “Stocker la carte” sur un token.
+      </div>
+      <div class="c-empty__cta">
+        <a class="btn primary" href="{{ url_for('v2_launch') }}">Choisir un texte</a>
+        <a class="btn" href="{{ url_for('v2_review') }}">Révision</a>
+      </div>
+    </div>
+  {% endif %}
+</section>
+
+<!-- =========================
+     CARD ZOOM OVERLAY
+     ========================= -->
+     <div id="cardZoom" class="cardZoom" aria-hidden="true">
+      <div class="cardZoom__panel" role="dialog" aria-modal="true" aria-label="Zoom carte">
+        <button id="cardZoomClose" class="cardZoom__close" type="button" aria-label="Fermer">×</button>
+    
+        <div class="cardZoom__head">
+          <div class="cardZoom__title" id="cardZoomTitle">Carte</div>
+          <div class="cardZoom__meta"></div>
+        </div>
+    
+        <div id="cardZoomInner" class="cardZoom__inner"></div>
+    
+        <div class="cardZoom__hint">Esc pour fermer · clic hors carte pour fermer</div>
+      </div>
+    </div>
+    
+
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ url_for('static', filename='v2/js/cards.js') }}"></script>
+{% endblock %}

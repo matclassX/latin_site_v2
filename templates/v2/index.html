@@ -1,0 +1,47 @@
+{% extends "v2/base.html" %}
+
+{% block title %}Auteurs — Latin Study{% endblock %}
+
+{% block content %}
+
+<div class="stack">
+    <div>
+        <div class="kicker">Bibliothèque</div>
+        <div class="row">
+            <div>
+                <h1 class="h1">Auteurs</h1>
+                <p class="lead">Choisissez un auteur pour accéder aux œuvres, livres, textes et phrases.</p>
+            </div>
+
+            <div class="inline-actions">
+                {# Optionnel : bouton futur “Ajouter” / “Importer” #}
+                {# <a class="btn btn-primary" href="#">Importer</a> #}
+            </div>
+        </div>
+    </div>
+
+    {# Construction des items pour le composant _card_list.html #}
+    {% set items = [] %}
+    {% for a in authors %}
+        {% set _ = items.append({
+            "title": a.name,
+            "subtitle": (a.bio if a.bio else "—"),
+            "meta": (a.slug if a.slug else ""),
+            "badge": "Auteur",
+            "url": url_for("v2_works", author_id=a.id)
+        }) %}
+    {% endfor %}
+
+    {% if items|length == 0 %}
+        <div class="panel">
+            <div class="h2">Aucun auteur</div>
+            <p class="lead" style="margin:0;">
+                Votre base V2 ne contient pas encore d’auteurs. Importez un corpus (ex. Phaedrus) puis revenez ici.
+            </p>
+        </div>
+    {% else %}
+        {% include "shared/_card_list.html" %}
+    {% endif %}
+</div>
+
+{% endblock %}

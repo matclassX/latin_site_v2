@@ -1,0 +1,202 @@
+/* =========================
+   V2 — Tokens + tooltips
+   (grammatical categories)
+   ========================= */
+
+/* Token line container (phrase affichée) */
+.token-line{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: baseline;
+  }
+  
+  /* Token (mot) */
+  .token{
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+  
+    padding: 4px 8px;
+    border-radius: 10px;
+  
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.02);
+  
+    cursor: default;
+    user-select: none;
+    white-space: nowrap;
+  }
+  
+  /* Hover : léger relief */
+  .token:hover{
+    border-color: rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.04);
+  }
+  
+  /* Le texte du token */
+  .token-text{
+    font-weight: 650;
+    letter-spacing: 0.15px;
+  }
+  
+  /* Petit label optionnel (ex: fonction) */
+  .token-tag{
+    font-size: 11px;
+    color: rgba(238,242,255,0.65);
+  }
+  
+  /* =========================
+     Tooltip
+     ========================= */
+  
+  .token .tooltip{
+    position: absolute;
+    z-index: 50;
+    left: 0;
+    top: calc(100% + 8px);
+  
+    width: 320px;
+    max-width: 80vw;
+  
+    background: rgba(18, 20, 28, 0.98);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.55);
+  
+    padding: 10px 12px;
+  
+    opacity: 0;
+    transform: translateY(-4px);
+    pointer-events: none;
+  
+    transition: opacity 120ms ease, transform 120ms ease;
+  }
+  
+  .token:hover .tooltip{
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  
+  /* Triangle */
+  .token .tooltip::before{
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 14px;
+    width: 12px;
+    height: 12px;
+    transform: rotate(45deg);
+    background: rgba(18, 20, 28, 0.98);
+    border-left: 1px solid rgba(255,255,255,0.12);
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  
+  /* Texte tooltip */
+  .tooltip strong{
+    color: rgba(255,255,255,0.92);
+  }
+  .tooltip .muted{
+    color: rgba(238,242,255,0.70);
+  }
+  .tooltip .tiny{
+    font-size: 12px;
+    color: rgba(238,242,255,0.60);
+  }
+  
+  /* =========================
+     Categories (couleurs)
+     IMPORTANT : vous mappez vos catégories DB -> class CSS
+     via votre macro Jinja cat_class().
+     ========================= */
+  
+  /* Base color hook */
+  .token[class*="cat-"]{
+    border-color: rgba(255,255,255,0.10);
+  }
+  
+  /* NOM */
+  .token.cat-nom{
+    background: rgba(79, 139, 255, 0.14);
+    border-color: rgba(79, 139, 255, 0.28);
+  }
+  .token.cat-nom .token-text{ color: rgba(205, 224, 255, 0.95); }
+  
+  /* VERBE */
+  .token.cat-verbe{
+    background: rgba(255, 85, 85, 0.14);
+    border-color: rgba(255, 85, 85, 0.28);
+  }
+  .token.cat-verbe .token-text{ color: rgba(255, 210, 210, 0.95); }
+  
+  /* ADJECTIF */
+  .token.cat-adjectif{
+    background: rgba(255, 200, 0, 0.12);
+    border-color: rgba(255, 200, 0, 0.28);
+  }
+  .token.cat-adjectif .token-text{ color: rgba(255, 243, 199, 0.96); }
+  
+  /* ADVERBE */
+  .token.cat-adverbe{
+    background: rgba(0, 210, 170, 0.12);
+    border-color: rgba(0, 210, 170, 0.28);
+  }
+  .token.cat-adverbe .token-text{ color: rgba(195, 255, 244, 0.95); }
+  
+  /* PRONOM */
+  .token.cat-pronom{
+    background: rgba(170, 120, 255, 0.12);
+    border-color: rgba(170, 120, 255, 0.28);
+  }
+  .token.cat-pronom .token-text{ color: rgba(236, 220, 255, 0.95); }
+  
+  /* PRÉPOSITION (accentuée) */
+  .token.cat-préposition,
+  .token.cat-preposition{
+    background: rgba(255, 140, 0, 0.12);
+    border-color: rgba(255, 140, 0, 0.28);
+  }
+  .token.cat-préposition .token-text,
+  .token.cat-preposition .token-text{ color: rgba(255, 232, 205, 0.95); }
+  
+  /* CONJONCTION */
+  .token.cat-conjonction{
+    background: rgba(120, 180, 255, 0.10);
+    border-color: rgba(120, 180, 255, 0.22);
+  }
+  .token.cat-conjonction .token-text{ color: rgba(220, 235, 255, 0.92); }
+  
+  /* INTERJECTION / EXCLAMATION */
+  .token.cat-interjection{
+    background: rgba(255, 120, 200, 0.10);
+    border-color: rgba(255, 120, 200, 0.22);
+  }
+  .token.cat-interjection .token-text{ color: rgba(255, 220, 245, 0.92); }
+  
+  /* NUMERAL / NOMBRE */
+  .token.cat-nombre,
+  .token.cat-numeral{
+    background: rgba(180, 180, 180, 0.10);
+    border-color: rgba(180, 180, 180, 0.22);
+  }
+  .token.cat-nombre .token-text,
+  .token.cat-numeral .token-text{ color: rgba(245, 245, 245, 0.90); }
+  
+  /* PONCTUATION */
+  .token.cat-ponctuation{
+    padding: 2px 6px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.02);
+    border-color: rgba(255,255,255,0.06);
+  }
+  .token.cat-ponctuation .token-text{ color: rgba(238,242,255,0.70); }
+  
+  /* Inconnu / fallback */
+  .token.cat-inconnu{
+    background: rgba(255,255,255,0.02);
+    border-color: rgba(255,255,255,0.10);
+  }
+  .token.cat-inconnu .token-text{ color: rgba(238,242,255,0.85); }
+  

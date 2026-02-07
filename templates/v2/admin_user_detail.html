@@ -1,0 +1,60 @@
+{% extends "v2/base.html" %}
+
+{% block title %}Admin — {{ user.slug }}{% endblock %}
+{% block brand_subtitle %}Admin{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="card-head">
+    <div class="card-title">Utilisateur : {{ user.slug }}</div>
+    <div class="card-subtle">
+      {{ user.display_name if user.display_name is defined else "" }}
+      {% if user.email is defined %} · {{ user.email }}{% endif %}
+    </div>
+  </div>
+
+  <div class="hint subtle" style="margin-top:10px;">
+    Dues: <strong>{{ stats.due_count }}</strong>
+    {% if stats.ga_rows is defined %} · GA rows: <strong>{{ stats.ga_rows }}</strong>{% endif %}
+  </div>
+
+  <hr class="sep">
+
+  <h3>Corpus (paragraphes)</h3>
+  <form method="post" action="{{ url_for('bp_admin.v2_admin_user_assign_paragraph', user_id=user.id) }}" class="form-row">
+    <select class="input" name="paragraph_id">
+      {% for p in all_paragraphs %}
+        <option value="{{ p.id }}">{{ p.id }} — {{ p.slug }} — {{ p.title }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn primary" type="submit">Assigner</button>
+  </form>
+
+  <div style="margin-top:12px;">
+    {% if assigned_paragraphs and assigned_paragraphs|length %}
+      <ul class="list">
+        {% for p in assigned_paragraphs %}
+          <li><strong>{{ p.slug }}</strong> — {{ p.title }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="hint subtle">Aucun paragraphe assigné pour l’instant.</div>
+    {% endif %}
+  </div>
+
+  <hr class="sep">
+
+  <h3>Reset</h3>
+  <form method="post" action="{{ url_for('bp_admin.v2_admin_user_reset', user_id=user.id) }}" class="form-row">
+    <select class="input" name="what">
+      <option value="ga">Supprimer grammatical_analysis</option>
+      <option value="cards">Supprimer cartes/SRS (tables user_*)</option>
+    </select>
+    <button class="btn danger" type="submit">Reset</button>
+  </form>
+
+  <hr class="sep">
+
+  <a class="btn" href="{{ url_for('bp_admin.v2_admin_users') }}">← Retour</a>
+</section>
+{% endblock %}

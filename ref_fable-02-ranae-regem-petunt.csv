@@ -1,0 +1,216 @@
+work_slug;part_slug;paragraph_slug;phrase_n;token_n_src;token_n_reord;mot;lemme;sens;sens_ref;categorie;marker7;cas;nombre;genre;degre;mode;temps;voix;personne;verbe_nombre;pronom_type;pronom_personne;pronom_nombre;pronom_genre;participe_type;participe_temps;participe_voix;notes;role_lat;state
+fables;l1;fable-02-ranae-regem-petunt;1;1;0;Athenae;Athenae;Athènes;À Athènes;nom_propre;;nominatif;pluriel;feminin;;;;;;;;;;;;;;;;sujet;0
+fables;l1;fable-02-ranae-regem-petunt;1;2;0;cum;cum;alors que;alors que;conjonction;;;;;;;;;;;;;;;;;;;;;;;;subordonnant;0
+fables;l1;fable-02-ranae-regem-petunt;1;3;0;florerent;floreo;fleurir;étaient florissantes;verbe;;;;;subjonctif;imparfait;actif;3;pluriel;;;;;;;;verbe subordonné;0
+fables;l1;fable-02-ranae-regem-petunt;1;4;0;aequis;aequus;égal / juste;justes;adjectif;;ablatif;pluriel;;;positif;;;;;;;;;;;;épithète;0
+fables;l1;fable-02-ranae-regem-petunt;1;5;0;legibus;lex;loi;par des lois justes;nom;;ablatif;pluriel;feminin;;;;;;;;;;;;;;;;complément;0
+fables;l1;fable-02-ranae-regem-petunt;1;6;0;,;,;;;,;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;1;7;0;procax;procax;audacieux / insolent;insolente;adjectif;;nominatif;singulier;feminin;positif;;;;;;;;;;;;épithète;0
+fables;l1;fable-02-ranae-regem-petunt;1;8;0;libertas;libertas;liberté;la liberté insolente;nom;;nominatif;singulier;feminin;;;;;;;;;;;;;;;;sujet;0
+fables;l1;fable-02-ranae-regem-petunt;1;9;0;civitatem;civitas;État / cité;la cité;nom;;accusatif;singulier;feminin;;;;;;;;;;;;;;;;COD;0
+fables;l1;fable-02-ranae-regem-petunt;1;10;0;miscuit;misceo;mélanger / troubler;bouleversa;verbe;;;;;indicatif;parfait;actif;3;singulier;;;;;;;;verbe principal;0
+fables;l1;fable-02-ranae-regem-petunt;1;11;0;,;,;;;,;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;1;12;0;frenumque;frenum;frein;le frein;nom;;accusatif;singulier;neutre;;;;;;;;;;;;;;;;COD;0
+fables;l1;fable-02-ranae-regem-petunt;1;13;0;solvit;solvo;délier / relâcher;relâcha;verbe;;;;;indicatif;parfait;actif;3;singulier;;;;;;;;verbe principal;0
+fables;l1;fable-02-ranae-regem-petunt;1;14;0;pristinum;pristinus;ancien;ancien;adjectif;;accusatif;singulier;neutre;positif;;;;;;;;;;;;épithète;0
+fables;l1;fable-02-ranae-regem-petunt;1;15;0;licentia;licentia;licence;la licence;nom;;nominatif;singulier;feminin;;;;;;;;;;;;;;;;sujet;0
+fables;l1;fable-02-ranae-regem-petunt;1;16;0;.;.;.;.;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;2;1;0;Hic;hic;ici / alors;ici / alors;adverbe;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;2;2;0;conspiratis;conspiro;conspirer;(les partis) s’étant ligués;participe;;ablatif;pluriel;;; ; ; ; ;;;;;;;;participe;parfait;actif;ablatif absolu;0
+fables;l1;fable-02-ranae-regem-petunt;2;3;0;factionum;factio;faction / parti;des factions;nom;;génitif;pluriel;feminin;;;;;;;;;;;;;;;;complément;0
+fables;l1;fable-02-ranae-regem-petunt;2;4;0;partibus;pars;partie;par les partis;nom;;ablatif;pluriel;feminin;;;;;;;;;;;;;;;;complément;0
+fables;l1;fable-02-ranae-regem-petunt;2;5;0;arcem;arx;citadelle;la citadelle;nom;;accusatif;singulier;feminin;;;;;;;;;;;;;;;;COD;0
+fables;l1;fable-02-ranae-regem-petunt;2;6;0;tyrannus;tyrannus;tyran;le tyran;nom;;nominatif;singulier;masculin;;;;;;;;;;;;;;;;sujet;0
+fables;l1;fable-02-ranae-regem-petunt;2;7;0;occupat;occupo;occuper;s’empare de;verbe;;;;;indicatif;présent;actif;3;singulier;;;;;;;;verbe principal;0
+fables;l1;fable-02-ranae-regem-petunt;2;8;0;Pisistratus;Pisistratus;Pisistrate;Pisistrate;nom_propre;;nominatif;singulier;masculin;;;;;;;;;;;;;;;;apposition;0
+fables;l1;fable-02-ranae-regem-petunt;2;9;0;.;.;.;.;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;3;1;0;Cum;cum;alors que;alors que;conjonction;;;;;;;;;;;;;;;;;;;;;;;;subordonnant;0
+fables;l1;fable-02-ranae-regem-petunt;3;2;0;tristem;tristis;triste;triste;adjectif;;accusatif;singulier;feminin;positif;;;;;;;;;;;;épithète;0
+fables;l1;fable-02-ranae-regem-petunt;3;3;0;servitutem;servitus;servitude;la servitude;nom;;accusatif;singulier;feminin;;;;;;;;;;;;;;;;COD;0
+fables;l1;fable-02-ranae-regem-petunt;3;4;0;flerent;fleo;pleurer;pleuraient;verbe;;;;;subjonctif;imparfait;actif;3;pluriel;;;;;;;;verbe subordonné;0
+fables;l1;fable-02-ranae-regem-petunt;3;5;0;Attici;Attici;Attiques / Athéniens;les Athéniens;nom_propre;;nominatif;pluriel;masculin;;;;;;;;;;;;;;;;sujet;0
+fables;l1;fable-02-ranae-regem-petunt;3;6;0;,;,;;;,;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;3;7;0;non;non;ne…pas;non;adverbe;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;3;8;0;quia;quia;parce que;parce que;conjonction;;;;;;;;;;;;;;;;;;;;;;;;subordonnant;0
+fables;l1;fable-02-ranae-regem-petunt;3;9;0;crudelis;crudelis;cruel;cruel;adjectif;;nominatif;singulier;masculin;positif;;;;;;;;;;;;attribut;0
+fables;l1;fable-02-ranae-regem-petunt;3;10;0;ille;ille;celui-là;celui-ci;pronom;;nominatif;singulier;masculin;;;;;;;;;;;;;;;;sujet;0
+fables;l1;fable-02-ranae-regem-petunt;3;11;0;,;,;;;,;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;3;12;0;sed;sed;mais;mais;conjonction;;;;;;;;;;;;;;;;;;;;;;;;coordination;0
+fables;l1;fable-02-ranae-regem-petunt;3;13;0;quoniam;quoniam;puisque;puisque;conjonction;;;;;;;;;;;;;;;;;;;;;;;;subordonnant;0
+fables;l1;fable-02-ranae-regem-petunt;3;14;0;grave;gravis;lourd;est lourd;adjectif;;nominatif;singulier;neutre;positif;;;;;;;;;;;;attribut;0
+fables;l1;fable-02-ranae-regem-petunt;3;15;0;omne;omnis;tout;tout;adjectif;;nominatif;singulier;neutre;positif;;;;;;;;;;;;déterminant;0
+fables;l1;fable-02-ranae-regem-petunt;3;16;0;insuetis;insuetus;inhabitué;aux inexpérimentés;adjectif;;datif;pluriel;masculin;positif;;;;;;;;;;;;complément;0
+fables;l1;fable-02-ranae-regem-petunt;3;17;0;onus;onus;charge / fardeau;le fardeau;nom;;nominatif;singulier;neutre;;;;;;;;;;;;;;;;sujet;0
+fables;l1;fable-02-ranae-regem-petunt;3;18;0;,;,;;;,;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;3;19;0;et;et;et;et;conjonction;;;;;;;;;;;;;;;;;;;;;;;;coordination;0
+fables;l1;fable-02-ranae-regem-petunt;3;20;0;coepissent;coepi;commencer;avaient commencé;verbe;;;;;subjonctif;plus-que-parfait;actif;3;pluriel;;;;;;;;verbe subordonné;0
+fables;l1;fable-02-ranae-regem-petunt;3;21;0;queri;queror;se plaindre;à se plaindre;verbe;;;;;infinitif;présent;déponent;;;;;;;;complément infinitif;0
+fables;l1;fable-02-ranae-regem-petunt;3;22;0;,;,;;;,;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;3;23;0;Aesopus;Aesopus;Ésope;Ésope;nom_propre;;nominatif;singulier;masculin;;;;;;;;;;;;;;;;sujet;0
+fables;l1;fable-02-ranae-regem-petunt;3;24;0;talem;talis;tel;une telle;adjectif;;accusatif;singulier;feminin;positif;;;;;;;;;;;;épithète;0
+fables;l1;fable-02-ranae-regem-petunt;3;25;0;tum;tum;alors;alors;adverbe;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;3;26;0;fabellam;fabella;petite fable;une fable;nom;;accusatif;singulier;feminin;;;;;;;;;;;;;;;;COD;0
+fables;l1;fable-02-ranae-regem-petunt;3;27;0;rettulit;refero;rapporter / raconter;raconte alors;verbe;;;;;indicatif;parfait;actif;3;singulier;;;;;;;;verbe principal;0
+fables;l1;fable-02-ranae-regem-petunt;3;28;0;.;.;.;.;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;4;1;0;';';;';';ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;4;2;0;Ranae;rana;grenouille;les grenouilles;nom;;nominatif;pluriel;feminin;;;;;;;;;;;;;;;;sujet;0
+fables;l1;fable-02-ranae-regem-petunt;4;3;0;,;,;;;,;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;4;4;0;vagantes;vagor;errer;errant;participe;;nominatif;pluriel;feminin;;;;;;;;;;;;présent;déponent;épithète;0
+fables;l1;fable-02-ranae-regem-petunt;4;5;0;liberis;liber;libre;libres;adjectif;;ablatif;pluriel;feminin;positif;;;;;;;;;;;;épithète;0
+fables;l1;fable-02-ranae-regem-petunt;4;6;0;paludibus;palus;marais;dans les marais;nom;;ablatif;pluriel;feminin;;;;;;;;;;;;;;;;complément;0
+fables;l1;fable-02-ranae-regem-petunt;4;7;0;,;,;;;,;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;4;8;0;clamore;clamor;cri;par des cris;nom;;ablatif;singulier;masculin;;;;;;;;;;;;;;;;complément;0
+fables;l1;fable-02-ranae-regem-petunt;4;9;0;magno;magnus;grand;grands;adjectif;;ablatif;singulier;masculin;positif;;;;;;;;;;;;épithète;0
+fables;l1;fable-02-ranae-regem-petunt;4;10;0;regem;rex;roi;un roi;nom;;accusatif;singulier;masculin;;;;;;;;;;;;;;;;COD;0
+fables;l1;fable-02-ranae-regem-petunt;4;11;0;petiere;peto;demander;demandèrent;verbe;;;;;indicatif;parfait;actif;3;pluriel;;;;;;;;verbe principal;0
+fables;l1;fable-02-ranae-regem-petunt;4;12;0;ab;ab;de / par;à;preposition;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;4;13;0;Iove;Iuppiter;Jupiter;à Jupiter;nom_propre;;ablatif;singulier;masculin;;;;;;;;;;;;;;;;complément;0
+fables;l1;fable-02-ranae-regem-petunt;4;14;0;,;,;;;,;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;4;15;0;qui;qui;qui;qui;pronom;;nominatif;singulier;masculin;;;;;;;;;;;;;;;;sujet relatif;0
+fables;l1;fable-02-ranae-regem-petunt;4;16;0;dissolutos;dissolvo;délier;relâchés;participe;;accusatif;pluriel;masculin;;;;;;;;;;;;parfait;passif;épithète;0
+fables;l1;fable-02-ranae-regem-petunt;4;17;0;mores;mos;coutume;les mœurs;nom;;accusatif;pluriel;masculin;;;;;;;;;;;;;;;;COD;0
+fables;l1;fable-02-ranae-regem-petunt;4;18;0;vi;vis;force;par la force;nom;;ablatif;singulier;feminin;;;;;;;;;;;;;;;;complément;0
+fables;l1;fable-02-ranae-regem-petunt;4;19;0;compesceret;compesco;réprimer;réprimât;verbe;;;;;subjonctif;imparfait;actif;3;singulier;;;;;;;;verbe relatif;0
+fables;l1;fable-02-ranae-regem-petunt;4;20;0;.;.;.;.;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;5;1;0;Pater;pater;père;le père;nom;;nominatif;singulier;masculin;;;;;;;;;;;;;;;;sujet;0
+fables;l1;fable-02-ranae-regem-petunt;5;2;0;deorum;deus;dieu;des dieux;nom;;génitif;pluriel;masculin;;;;;;;;;;;;;;;;complément;0
+fables;l1;fable-02-ranae-regem-petunt;5;3;0;risit;rideo;rire;rit;verbe;;;;;indicatif;parfait;actif;3;singulier;;;;;;;;verbe principal;0
+fables;l1;fable-02-ranae-regem-petunt;5;4;0;atque;atque;et;et;conjonction;;;;;;;;;;;;;;;;;;;;;;;;coordination;0
+fables;l1;fable-02-ranae-regem-petunt;5;5;0;illis;ille;celui-là;à celles-ci;pronom;;datif;pluriel;feminin;;;;;;;;;;;;;;;;COI;0
+fables;l1;fable-02-ranae-regem-petunt;5;6;0;dedit;do;donner;donna;verbe;;;;;indicatif;parfait;actif;3;singulier;;;;;;;;verbe principal;0
+fables;l1;fable-02-ranae-regem-petunt;5;7;0;parvum;parvus;petit;un petit;adjectif;;accusatif;singulier;neutre;positif;;;;;;;;;;;;épithète;0
+fables;l1;fable-02-ranae-regem-petunt;5;8;0;tigillum;tigillum;poutre;une petite poutre;nom;;accusatif;singulier;neutre;;;;;;;;;;;;;;;;COD;0
+fables;l1;fable-02-ranae-regem-petunt;5;9;0;,;,;;;,;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;5;10;0;missum;mitto;envoyer;envoyée;participe;;accusatif;singulier;neutre;;;;;;;;;;;;parfait;passif;épithète;0
+fables;l1;fable-02-ranae-regem-petunt;5;11;0;quod;qui;qui;qui;pronom;;nominatif;singulier;neutre;;;;;;;;;;;;;;;;sujet relatif;0
+fables;l1;fable-02-ranae-regem-petunt;5;12;0;subito;subito;soudain;soudain;adverbe;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;5;13;0;vadi;vadum;gué;du gué;nom;;génitif;singulier;neutre;;;;;;;;;;;;;;;;complément;0
+fables;l1;fable-02-ranae-regem-petunt;5;14;0;motu;motus;mouvement;par le mouvement;nom;;ablatif;singulier;masculin;;;;;;;;;;;;;;;;complément;0
+fables;l1;fable-02-ranae-regem-petunt;5;15;0;sonoque;sonus;bruit;et par le bruit;nom;;ablatif;singulier;masculin;;;;;;;;;;;;;;;;complément;0
+fables;l1;fable-02-ranae-regem-petunt;5;16;0;terruit;terreo;effrayer;effraya;verbe;;;;;indicatif;parfait;actif;3;singulier;;;;;;;;verbe relatif;0
+fables;l1;fable-02-ranae-regem-petunt;5;17;0;pavidum;pavidus;craintif;le craintif;adjectif;;accusatif;singulier;neutre;positif;;;;;;;;;;;;épithète;0
+fables;l1;fable-02-ranae-regem-petunt;5;18;0;genus;genus;race;le peuple;nom;;accusatif;singulier;neutre;;;;;;;;;;;;;;;;COD;0
+fables;l1;fable-02-ranae-regem-petunt;5;19;0;.;.;.;.;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;6;1;0;Hoc;hic;ce;ceci;pronom;;nominatif;singulier;neutre;;;;;;;;;;;;;;;;sujet;0
+fables;l1;fable-02-ranae-regem-petunt;6;2;0;mersum;mergo;plonger;plongé;participe;;nominatif;singulier;neutre;;;;;;;;;;;;parfait;passif;épithète;0
+fables;l1;fable-02-ranae-regem-petunt;6;3;0;limo;limus;boue;dans la boue;nom;;ablatif;singulier;masculin;;;;;;;;;;;;;;;;complément;0
+fables;l1;fable-02-ranae-regem-petunt;6;4;0;cum;cum;alors que;alors que;conjonction;;;;;;;;;;;;;;;;;;;;;;;;subordonnant;0
+fables;l1;fable-02-ranae-regem-petunt;6;5;0;iaceret;iaceo;être étendu;restait;verbe;;;;;subjonctif;imparfait;actif;3;singulier;;;;;;;;verbe subordonné;0
+fables;l1;fable-02-ranae-regem-petunt;6;6;0;diutius;diu;longtemps;plus longtemps;adverbe;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;6;7;0;,;,;;;,;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;6;8;0;forte;forte;par hasard;par hasard;adverbe;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;6;9;0;una;unus;une;une;pronom;;nominatif;singulier;feminin;;;;;;;;;;;;;;;;sujet;0
+fables;l1;fable-02-ranae-regem-petunt;6;10;0;tacite;tacite;silencieusement;silencieusement;adverbe;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;6;11;0;profert;profero;produire;fait sortir;verbe;;;;;indicatif;présent;actif;3;singulier;;;;;;;;verbe principal;0
+fables;l1;fable-02-ranae-regem-petunt;6;12;0;e;e;hors de;hors de;preposition;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;6;13;0;stagno;stagnum;étang;de l’étang;nom;;ablatif;singulier;neutre;;;;;;;;;;;;;;;;complément;0
+fables;l1;fable-02-ranae-regem-petunt;6;14;0;caput;caput;tête;la tête;nom;;accusatif;singulier;neutre;;;;;;;;;;;;;;;;COD;0
+fables;l1;fable-02-ranae-regem-petunt;6;15;0;,;,;;;,;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;6;16;0;et;et;et;et;conjonction;;;;;;;;;;;;;;;;;;;;;;;;coordination;0
+fables;l1;fable-02-ranae-regem-petunt;6;17;0;explorato;exploro;examiner;ayant examiné;participe;;ablatif;singulier;masculin;;;;;;;;;;;;parfait;passif;ablatif absolu;0
+fables;l1;fable-02-ranae-regem-petunt;6;18;0;rege;rex;roi;le roi;nom;;ablatif;singulier;masculin;;;;;;;;;;;;;;;;complément;0
+fables;l1;fable-02-ranae-regem-petunt;6;19;0;cunctas;cunctus;toutes;toutes;adjectif;;accusatif;pluriel;feminin;positif;;;;;;;;;;;;épithète;0
+fables;l1;fable-02-ranae-regem-petunt;6;20;0;evocat;evoco;appeler;appelle;verbe;;;;;indicatif;présent;actif;3;singulier;;;;;;;;verbe principal;0
+fables;l1;fable-02-ranae-regem-petunt;6;21;0;.;.;.;.;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;7;1;0;Illae;ille;celui-là;celles-là;pronom;;nominatif;pluriel;feminin;;;;;;;;;;;;;;;;sujet;0
+fables;l1;fable-02-ranae-regem-petunt;7;2;0;timore;timor;crainte;la crainte;nom;;ablatif;singulier;masculin;;;;;;;;;;;;;;;;complément;0
+fables;l1;fable-02-ranae-regem-petunt;7;3;0;posito;pono;poser;la crainte ayant été déposée;participe;;ablatif;singulier;masculin;;;;;;;;;;;;parfait;passif;ablatif absolu;0
+fables;l1;fable-02-ranae-regem-petunt;7;4;0;certatim;certatim;à l’envi;à l’envi;adverbe;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;7;5;0;adnatant;adnato;nager vers;nagent vers;verbe;;;;;indicatif;présent;actif;3;pluriel;;;;;;;;verbe principal;0
+fables;l1;fable-02-ranae-regem-petunt;7;6;0;,;,;;;,;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;7;7;0;lignumque;lignum;bois;le bois;nom;;accusatif;singulier;neutre;;;;;;;;;;;;;;;;COD;0
+fables;l1;fable-02-ranae-regem-petunt;7;8;0;supra;supra;au-dessus;au-dessus;preposition;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;7;9;0;turba;turba;foule;la foule;nom;;nominatif;singulier;feminin;;;;;;;;;;;;;;;;sujet;0
+fables;l1;fable-02-ranae-regem-petunt;7;10;0;petulans;petulans;insolent;insolente;adjectif;;nominatif;singulier;feminin;positif;;;;;;;;;;;;épithète;0
+fables;l1;fable-02-ranae-regem-petunt;7;11;0;insilit;insilio;sauter sur;saute sur;verbe;;;;;indicatif;présent;actif;3;singulier;;;;;;;;verbe principal;0
+fables;l1;fable-02-ranae-regem-petunt;7;12;0;.;.;.;.;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;8;1;0;Quod;qui;qui;ce que;pronom;;accusatif;singulier;neutre;;;;;;;;;;;;;;;;COD relatif;0
+fables;l1;fable-02-ranae-regem-petunt;8;2;0;cum;cum;alors que;alors que;conjonction;;;;;;;;;;;;;;;;;;;;;;;;subordonnant;0
+fables;l1;fable-02-ranae-regem-petunt;8;3;0;inquinassent;inquino;souiller;eurent souillé;verbe;;;;;subjonctif;plus-que-parfait;actif;3;pluriel;;;;;;;;verbe subordonné;0
+fables;l1;fable-02-ranae-regem-petunt;8;4;0;omni;omnis;tout;par toute;adjectif;;ablatif;singulier;feminin;positif;;;;;;;;;;;;épithète;0
+fables;l1;fable-02-ranae-regem-petunt;8;5;0;contumelia;contumelia;insulte;insulte;nom;;ablatif;singulier;feminin;;;;;;;;;;;;;;;;complément;0
+fables;l1;fable-02-ranae-regem-petunt;8;6;0;,;,;;;,;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;8;7;0;alium;alius;autre;un autre;adjectif;;accusatif;singulier;masculin;positif;;;;;;;;;;;;épithète;0
+fables;l1;fable-02-ranae-regem-petunt;8;8;0;rogantes;rogo;demander;demandant;participe;;nominatif;pluriel;feminin;;;;;;;;;;;;présent;actif;épithète;0
+fables;l1;fable-02-ranae-regem-petunt;8;9;0;regem;rex;roi;un roi;nom;;accusatif;singulier;masculin;;;;;;;;;;;;;;;;COD;0
+fables;l1;fable-02-ranae-regem-petunt;8;10;0;misere;mitto;envoyer;envoyèrent;verbe;;;;;indicatif;parfait;actif;3;pluriel;;;;;;;;verbe principal;0
+fables;l1;fable-02-ranae-regem-petunt;8;11;0;ad;ad;vers;vers;preposition;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;8;12;0;Iovem;Iuppiter;Jupiter;Jupiter;nom_propre;;accusatif;singulier;masculin;;;;;;;;;;;;;;;;complément;0
+fables;l1;fable-02-ranae-regem-petunt;8;13;0;,;,;;;,;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;8;14;0;inutilis;inutilis;inutile;inutile;adjectif;;nominatif;singulier;masculin;positif;;;;;;;;;;;;attribut;0
+fables;l1;fable-02-ranae-regem-petunt;8;15;0;quoniam;quoniam;puisque;puisque;conjonction;;;;;;;;;;;;;;;;;;;;;;;;subordonnant;0
+fables;l1;fable-02-ranae-regem-petunt;8;16;0;esset;sum;être;était;verbe;;;;;subjonctif;imparfait;actif;3;singulier;;;;;;;;verbe subordonné;0
+fables;l1;fable-02-ranae-regem-petunt;8;17;0;qui;qui;qui;celui qui;pronom;;nominatif;singulier;masculin;;;;;;;;;;;;;;;;sujet relatif;0
+fables;l1;fable-02-ranae-regem-petunt;8;18;0;fuerat;sum;être;avait été;verbe;;;;;indicatif;plus-que-parfait;actif;3;singulier;;;;;;;;verbe relatif;0
+fables;l1;fable-02-ranae-regem-petunt;8;19;0;datus;do;donner;donné;participe;;nominatif;singulier;masculin;;;;;;;;;;;;parfait;passif;attribut;0
+fables;l1;fable-02-ranae-regem-petunt;8;20;0;.;.;.;.;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;9;1;0;Tum;tum;alors;alors;adverbe;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;9;2;0;misit;mitto;envoyer;envoya;verbe;;;;;indicatif;parfait;actif;3;singulier;;;;;;;;verbe principal;0
+fables;l1;fable-02-ranae-regem-petunt;9;3;0;illis;ille;celui-là;à celles-ci;pronom;;datif;pluriel;feminin;;;;;;;;;;;;;;;;COI;0
+fables;l1;fable-02-ranae-regem-petunt;9;4;0;hydrum;hydrus;hydre;une hydre;nom;;accusatif;singulier;masculin;;;;;;;;;;;;;;;;COD;0
+fables;l1;fable-02-ranae-regem-petunt;9;5;0;,;,;;;,;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;9;6;0;qui;qui;qui;qui;pronom;;nominatif;singulier;masculin;;;;;;;;;;;;;;;;sujet relatif;0
+fables;l1;fable-02-ranae-regem-petunt;9;7;0;dente;dens;dent;par la dent;nom;;ablatif;singulier;masculin;;;;;;;;;;;;;;;;complément;0
+fables;l1;fable-02-ranae-regem-petunt;9;8;0;aspero;asper;rude;cruelle;adjectif;;ablatif;singulier;masculin;positif;;;;;;;;;;;;épithète;0
+fables;l1;fable-02-ranae-regem-petunt;9;9;0;corripere;corripio;saisir;les saisir;verbe;;;;;infinitif;présent;actif;;;;;;;;complément infinitif;0
+fables;l1;fable-02-ranae-regem-petunt;9;10;0;coepit;coepi;commencer;se mit à;verbe;;;;;indicatif;parfait;actif;3;singulier;;;;;;;;verbe relatif;0
+fables;l1;fable-02-ranae-regem-petunt;9;11;0;singulas;singulus;une par une;une par une;adjectif;;accusatif;pluriel;feminin;positif;;;;;;;;;;;;COD;0
+fables;l1;fable-02-ranae-regem-petunt;9;12;0;.;.;.;.;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;9;13;0;Frustra;frustra;en vain;en vain;adverbe;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;9;14;0;necem;nex;meurtre;la mort;nom;;accusatif;singulier;feminin;;;;;;;;;;;;;;;;COD;0
+fables;l1;fable-02-ranae-regem-petunt;9;15;0;fugitant;fugito;fuir;fuient;verbe;;;;;indicatif;présent;actif;3;pluriel;;;;;;;;verbe principal;0
+fables;l1;fable-02-ranae-regem-petunt;9;16;0;inertes;iners;inerte;impuissantes;adjectif;;nominatif;pluriel;feminin;positif;;;;;;;;;;;;épithète;0
+fables;l1;fable-02-ranae-regem-petunt;9;17;0;";";";";";";ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;9;18;0;vocem;vox;voix;la voix;nom;;accusatif;singulier;feminin;;;;;;;;;;;;;;;;COD;0
+fables;l1;fable-02-ranae-regem-petunt;9;19;0;praecludit;praecludo;fermer;ferme;verbe;;;;;indicatif;présent;actif;3;singulier;;;;;;;;verbe principal;0
+fables;l1;fable-02-ranae-regem-petunt;9;20;0;metus;metus;crainte;la crainte;nom;;nominatif;singulier;masculin;;;;;;;;;;;;;;;;sujet;0
+fables;l1;fable-02-ranae-regem-petunt;9;21;0;.;.;.;.;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;10;1;0;Furtim;furtim;en cachette;en cachette;adverbe;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;10;2;0;igitur;igitur;donc;donc;adverbe;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;10;3;0;dant;do;donner;donnent;verbe;;;;;indicatif;présent;actif;3;pluriel;;;;;;;;verbe principal;0
+fables;l1;fable-02-ranae-regem-petunt;10;4;0;Mercurio;Mercurius;Mercure;à Mercure;nom_propre;;datif;singulier;masculin;;;;;;;;;;;;;;;;COI;0
+fables;l1;fable-02-ranae-regem-petunt;10;5;0;mandata;mandatum;ordre / message;des messages;nom;;accusatif;pluriel;neutre;;;;;;;;;;;;;;;;COD;0
+fables;l1;fable-02-ranae-regem-petunt;10;6;0;ad;ad;vers;vers;preposition;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;10;7;0;Iovem;Iuppiter;Jupiter;Jupiter;nom_propre;;accusatif;singulier;masculin;;;;;;;;;;;;;;;;complément;0
+fables;l1;fable-02-ranae-regem-petunt;10;8;0;,;,;;;,;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;10;9;0;adflictis;adfligo;abattre / accabler;accablées;participe;;datif;pluriel;feminin;;;;;;;;;;;;parfait;passif;épithète;0
+fables;l1;fable-02-ranae-regem-petunt;10;10;0;ut;ut;afin que;afin que;conjonction;;;;;;;;;;;;;;;;;;;;;;;;subordonnant;0
+fables;l1;fable-02-ranae-regem-petunt;10;11;0;succurrat;succurro;secourir;secoure;verbe;;;;;subjonctif;présent;actif;3;singulier;;;;;;;;verbe subordonné;0
+fables;l1;fable-02-ranae-regem-petunt;10;12;0;.;.;.;.;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;11;1;0;Tunc;tunc;alors;alors;adverbe;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;11;2;0;contra;contra;en réponse;en réponse;adverbe;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;11;3;0;Tonans;tono;tonner;le Tonant;participe;;nominatif;singulier;masculin;;;;;;;;;;;;présent;actif;sujet;0
+fables;l1;fable-02-ranae-regem-petunt;11;4;0;';';;';';ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;11;5;0;Quia;quia;parce que;parce que;conjonction;;;;;;;;;;;;;;;;;;;;;;;;subordonnant;0
+fables;l1;fable-02-ranae-regem-petunt;11;6;0;noluistis;nolo;ne pas vouloir;vous n’avez pas voulu;verbe;;;;;indicatif;parfait;actif;2;pluriel;;;;;;;;verbe subordonné;0
+fables;l1;fable-02-ranae-regem-petunt;11;7;0;vestrum;vester;votre;votre;adjectif;;accusatif;singulier;neutre;positif;;;;;;;;;;;;épithète;0
+fables;l1;fable-02-ranae-regem-petunt;11;8;0;ferre;fero;porter / supporter;supporter;verbe;;;;;infinitif;présent;actif;;;;;;;;complément infinitif;0
+fables;l1;fable-02-ranae-regem-petunt;11;9;0;';';;';';ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;11;10;0;inquit;inquam;dire;dit-il;verbe;;;;;indicatif;présent;actif;3;singulier;;;;;;;;incise;0
+fables;l1;fable-02-ranae-regem-petunt;11;11;0;';';;';';ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;11;12;0;bonum;bonus;bon;le bien;nom;;accusatif;singulier;neutre;;;;;;;;;;;;;;;;COD;0
+fables;l1;fable-02-ranae-regem-petunt;11;13;0;,;,;;;,;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;11;14;0;malum;malus;mauvais;le mal;nom;;accusatif;singulier;neutre;;;;;;;;;;;;;;;;COD;0
+fables;l1;fable-02-ranae-regem-petunt;11;15;0;perferte;perfero;supporter;supportez;verbe;;;;;imperatif;présent;actif;2;pluriel;;;;;;;;verbe principal;0
+fables;l1;fable-02-ranae-regem-petunt;11;16;0;';';;';';ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;11;17;0;.;.;.;.;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;12;1;0;Vos;vos;vous;vous;pronom;;nominatif;pluriel;;;;;;;;;;;;sujet;0
+fables;l1;fable-02-ranae-regem-petunt;12;2;0;quoque;quoque;aussi;aussi;adverbe;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;12;3;0;,;,;;;,;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;12;4;0;o;o;ô;ô;interjection;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;12;5;0;cives;civis;citoyen;citoyens;nom;;vocatif;pluriel;masculin;;;;;;;;;;;;;;;;apostrophe;0
+fables;l1;fable-02-ranae-regem-petunt;12;6;0;,;,;;;,;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;12;7;0;';';;';';ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;12;8;0;ait;aio;dire;dit;verbe;;;;;indicatif;présent;actif;3;singulier;;;;;;;;incise;0
+fables;l1;fable-02-ranae-regem-petunt;12;9;0;';';;';';ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;12;10;0;hoc;hic;ce;ceci;pronom;;accusatif;singulier;neutre;;;;;;;;;;;;;;;;COD;0
+fables;l1;fable-02-ranae-regem-petunt;12;11;0;sustinete;sustineo;soutenir / supporter;supportez;verbe;;;;;imperatif;présent;actif;2;pluriel;;;;;;;;verbe principal;0
+fables;l1;fable-02-ranae-regem-petunt;12;12;0;,;,;;;,;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;12;13;0;maius;maior;plus grand;plus grand;adjectif;;accusatif;singulier;neutre;comparatif;;;;;;;;;;;;épithète;0
+fables;l1;fable-02-ranae-regem-petunt;12;14;0;ne;ne;de peur que;de peur que;conjonction;;;;;;;;;;;;;;;;;;;;;;;;subordonnant;0
+fables;l1;fable-02-ranae-regem-petunt;12;15;0;veniat;venio;venir;ne vienne;verbe;;;;;subjonctif;présent;actif;3;singulier;;;;;;;;verbe subordonné;0
+fables;l1;fable-02-ranae-regem-petunt;12;16;0;,;,;;;,;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;12;17;0;malum;malus;mauvais;un mal;nom;;nominatif;singulier;neutre;;;;;;;;;;;;;;;;sujet;0
+fables;l1;fable-02-ranae-regem-petunt;12;18;0;';';;';';ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+fables;l1;fable-02-ranae-regem-petunt;12;19;0;.;.;.;.;ponctuation;;;;;;;;;;;;;;;;;;;;;;;;;0
+

@@ -1,0 +1,142 @@
+{# templates/v2/choose_authors.html — V4.1
+    Landing “Choisis tes auteurs”
+    - Montre 2 zones : Ma bibliothèque / Tous les auteurs
+    - Chaque carte auteur : nom + action Ajouter/Retirer
+    - Route action : POST /v2/library/authors/<author_id>/toggle
+ #}
+ {% extends "v2/base.html" %}
+ 
+ {% block title %}Choisis tes auteurs{% endblock %}
+ 
+ {% block content %}
+ <section class="study">
+ 
+   <header class="card">
+     <div class="card-head" style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
+       <div>
+         <h1 style="margin:0 0 6px 0">Choisis tes auteurs</h1>
+         <p style="margin:0;opacity:.8;max-width:70ch">
+           Ta bibliothèque est personnelle : les auteurs sélectionnés définissent ton espace de travail.
+           Tu peux en ajouter/retirer à tout moment.
+         </p>
+       </div>
+ 
+       <div style="display:flex;gap:8px;align-items:center">
+         <a class="btn" href="{{ url_for('v2_login') }}">Changer d’utilisateur</a>
+         <a class="btn" href="{{ url_for('v2_logout') }}">Logout</a>
+       </div>
+     </div>
+   </header>
+ 
+   <section class="card">
+     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+       <!-- =========================
+            COL 1 — Bibliothèque
+            ========================= -->
+       <div>
+         <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap">
+           <h2 style="margin:0">Ma bibliothèque</h2>
+           <div style="opacity:.8">User: <strong>{{ user_slug }}</strong></div>
+         </div>
+ 
+         {% if library_authors and library_authors|length > 0 %}
+           <div style="margin-top:10px;display:grid;gap:10px">
+             {% for a in library_authors %}
+               <article class="card" style="margin:0;padding:12px">
+                 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                   <div style="min-width:220px">
+                     <div style="font-weight:650">{{ a.name }}</div>
+                     <div style="opacity:.75;font-size:.92em">Sélectionné</div>
+                   </div>
+ 
+                   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                     <a class="btn" href="{{ url_for('v2_works', author_id=a.id) }}">Ouvrir</a>
+ 
+                     <form method="post" action="{{ url_for('v2_toggle_author', author_id=a.id) }}">
+                       <button class="btn" type="submit" title="Retirer de ma bibliothèque">Retirer</button>
+                     </form>
+                   </div>
+                 </div>
+               </article>
+             {% endfor %}
+           </div>
+         {% else %}
+           <div style="margin-top:10px;opacity:.8;line-height:1.4">
+             <p style="margin:0 0 6px 0">
+               Aucun auteur sélectionné pour l’instant.
+             </p>
+             <p style="margin:0">
+               Choisis au moins un auteur dans la colonne de droite.
+             </p>
+           </div>
+         {% endif %}
+       </div>
+ 
+       <!-- =========================
+            COL 2 — Tous les auteurs
+            ========================= -->
+       <div>
+         <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap">
+           <h2 style="margin:0">Tous les auteurs</h2>
+           <div style="opacity:.8">
+             {{ (available_authors|length if available_authors else 0) }} disponible(s)
+           </div>
+         </div>
+ 
+         {% if available_authors and available_authors|length > 0 %}
+           <div style="margin-top:10px;display:grid;gap:10px">
+             {% for a in available_authors %}
+               <article class="card" style="margin:0;padding:12px">
+                 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                   <div style="min-width:220px">
+                     <div style="font-weight:650">{{ a.name }}</div>
+                     <div style="opacity:.75;font-size:.92em">Non sélectionné</div>
+                   </div>
+ 
+                   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                     <form method="post" action="{{ url_for('v2_toggle_author', author_id=a.id) }}">
+                       <button class="btn" type="submit" title="Ajouter à ma bibliothèque">Ajouter</button>
+                     </form>
+                   </div>
+                 </div>
+               </article>
+             {% endfor %}
+           </div>
+         {% else %}
+           <div style="margin-top:10px;opacity:.8;line-height:1.4">
+             <p style="margin:0">
+               Tous les auteurs sont déjà dans ta bibliothèque.
+             </p>
+           </div>
+         {% endif %}
+       </div>
+     </div>
+   </section>
+ 
+   <footer class="card" style="opacity:.85">
+     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+       <div>
+         <strong>Prochaine étape</strong> : dès qu’un token “déclenche” une carte (front/back),
+         on la stocke dans <code>user_cards</code> + révision SRS.
+       </div>
+       {% if library_authors and library_authors|length > 0 %}
+         <div>
+           <span style="opacity:.8">Commencer :</span>
+           <a class="btn" href="{{ url_for('v2_works', author_id=library_authors[0].id) }}">Ouvrir le 1er auteur</a>
+         </div>
+       {% endif %}
+     </div>
+   </footer>
+ 
+ </section>
+ 
+ <style>
+   /* Responsive: 2 colonnes -> 1 colonne */
+   @media (max-width: 900px){
+     section.card > div[style*="grid-template-columns:1fr 1fr"]{
+       grid-template-columns: 1fr !important;
+     }
+   }
+ </style>
+ {% endblock %}
+ 

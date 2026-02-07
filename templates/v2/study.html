@@ -1,0 +1,688 @@
+{# /Users/mat/Desktop/latin_site_v2/templates/v2/study.html — V3.3 “Atelier harmonized” (FULL)
+  - Référence visuelle : Atelier personnel (user_home)
+  - Fix Jinja: top_actions n’est PLUS imbriqué dans breadcrumb
+  - Ajout d’un header ruban (study-hero) au-dessus de la studybar
+  - IDs stables inchangés :
+      #studyRoot, #phraseLine,
+      #missionBar, #missionAction,
+      #focusPanel, #focusForm, #focusTokenId,
+      #groupTitle, #grpCat, #grpLex, #grpMorpho, #grpRef, #refSensRef,
+      #puzzleStage, #puzzleRow, #reorderStage, #sourcePool, #targetSlots
+  - Bouton Reset Travail (route v2_reset_work) dans la studybar.
+#}
+
+{% extends "v2/base.html" %}
+
+{% block title %}Étude — Phrase {{ phrase.n }}{% endblock %}
+{% block body_class %}is-study{% endblock %}
+
+{% block breadcrumb %}
+  {% set breadcrumb = [
+    {"label":"Accueil","href":url_for("v2_home")},
+    {"label":"Launcher","href":url_for("v2_launch")},
+    {"label":"Étude","current":True}
+  ] %}
+  {{ super() }}
+{% endblock %}
+
+{% block top_actions %}
+  <a class="btn" href="{{ url_for('v2_user_home') }}" title="Retour à l’atelier personnel">Atelier</a>
+  <a class="btn" href="{{ url_for('v2_launch') }}" title="Retour au launcher">Launcher</a>
+  <a class="btn" href="{{ url_for('v2_cards') }}" title="Cartothèque">Cartes</a>
+  <a class="btn primary" href="{{ url_for('v2_review') }}" title="Réviser (SRS)">Réviser</a>
+{% endblock %}
+
+{% block head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='v2/css/study.css') }}">
+{% endblock %}
+
+{% block content %}
+
+{% set CAT_OPTIONS = [
+  'inconnu','nom','verbe','adjectif','adverbe','pronom','préposition','conjonction','interjection','numéral','ponctuation','participe'
+] %}
+
+{% set tokens_list = tokens if tokens else [] %}
+{% set total_tokens = tokens_list|length %}
+
+<div id="studyRoot" class="study view-raw" data-phrase-id="{{ phrase.id }}">
+
+
+  {# =========================
+   STUDY BAR (compact) — STRUCTURE CORRIGÉE
+   ========================= #}
+<section class="studybar card">
+
+  <div class="tool-row">
+    <div class="tool-left">
+      <div class="tool-group">
+        <div class="seg" aria-label="Modes d’affichage">
+          <button class="seg-btn" type="button" data-mode="color">Couleurs</button>
+          <button class="seg-btn" type="button" data-mode="tips">Tooltips</button>
+        </div>
+      </div>
+
+      <div id="missionBar" class="mission" role="status" aria-live="polite">
+        <span class="mission-k">Mission</span>
+        <button type="button" class="mission-v" id="missionAction"
+                title="Aller au prochain token concerné">—</button>
+      </div>
+    </div>
+
+    <div class="tool-right">
+      <div class="nav-buttons">
+
+        <form method="post" action="{{ url_for('v2_reset_work', phrase_id=phrase.id) }}" class="inline">
+          <button class="btn danger" type="submit" title="Réinitialiser le travail (GA) pour cette phrase">
+            Reset travail
+          </button>
+        </form>
+
+        {% if prev_phrase_id %}
+          <a class="btn" href="{{ url_for('v2_study', phrase_id=prev_phrase_id) }}">Phrase précédente</a>
+        {% else %}
+          <span class="btn disabled">Phrase précédente</span>
+        {% endif %}
+
+        {% if next_phrase_id %}
+          <a class="btn primary" href="{{ url_for('v2_study', phrase_id=next_phrase_id) }}">Phrase suivante</a>
+        {% else %}
+          <span class="btn primary disabled">Phrase suivante</span>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+
+</section>
+
+  {# =========================
+     OPTION A : UNE SEULE CARTE “SCÈNE”
+     (gauche = phrase, droite = focus)
+     ========================= #}
+  <section class="card scene-card">
+    <div class="scene-split" id="sceneSplit">
+
+      {# ---------- LEFT : PHRASE ---------- #}
+      <div class="scene-left">
+        <div class="phrase-box">
+          {% if tokens_list and total_tokens > 0 %}
+            <div class="phrase-line" id="phraseLine">
+              {% for t in tokens_list %}
+
+                {# IMPORTANT:
+                   - token_id = tokens.id (sert pour POST /save)
+                   - token_src = token_n_src (sert mission/puzzle)
+                #}
+                {% set token_id  = t.token_id %}
+                {% set token_src = t.token_n_src %}
+                {% set reord     = t.token_n_reord %}
+                {% set cwork     = ((t.ga_categorie if t.ga_categorie is defined else 'inconnu') or 'inconnu')|lower %}
+
+                {# Référence lexicale = GR.sens (lex) ; Récompense = GR.sens_ref (puzzle) #}
+                {% set sens_lex_ref = (t.gr_sens if t.gr_sens is defined else '') or '' %}
+                {% set sref         = (t.gr_sens_ref if t.gr_sens_ref is defined else '') or '' %}
+
+                {# refs #}
+                {% set cat_ref = (t.gr_categorie if t.gr_categorie is defined else '') or '' %}
+                {% set lem_ref = (t.gr_lemme if t.gr_lemme is defined else '') or '' %}
+
+                {# refs morpho (tolérant si non présent) #}
+                {% set cas_ref   = (t.gr_cas if t.gr_cas is defined else '') or '' %}
+                {% set nb_ref    = (t.gr_nombre if t.gr_nombre is defined else '') or '' %}
+                {% set gen_ref   = (t.gr_genre if t.gr_genre is defined else '') or '' %}
+                {% set deg_ref   = (t.gr_degre if t.gr_degre is defined else '') or '' %}
+                {% set mode_ref  = (t.gr_mode if t.gr_mode is defined else '') or '' %}
+                {% set temps_ref = (t.gr_temps if t.gr_temps is defined else '') or '' %}
+                {% set voix_ref  = (t.gr_voix if t.gr_voix is defined else '') or '' %}
+                {% set pers_ref  = (t.gr_personne if t.gr_personne is defined else '') or '' %}
+                {% set vbnb_ref  = (t.gr_verbe_nombre if t.gr_verbe_nombre is defined else '') or '' %}
+
+                {# pronom/participe refs (si ton SELECT les expose un jour) #}
+                {% set ptype_ref = (t.gr_pronom_type if t.gr_pronom_type is defined else '') or '' %}
+                {% set ppers_ref = (t.gr_pronom_personne if t.gr_pronom_personne is defined else '') or '' %}
+                {% set pnb_ref   = (t.gr_pronom_nombre if t.gr_pronom_nombre is defined else '') or '' %}
+                {% set pgen_ref  = (t.gr_pronom_genre if t.gr_pronom_genre is defined else '') or '' %}
+                {% set partt_ref  = (t.gr_participe_type if t.gr_participe_type is defined else '') or '' %}
+                {% set partem_ref = (t.gr_participe_temps if t.gr_participe_temps is defined else '') or '' %}
+                {% set partv_ref  = (t.gr_participe_voix if t.gr_participe_voix is defined else '') or '' %}
+
+                {# ---------- IMAGE (STATIC) ----------
+                   Convention: static/v2/img/<cle>.png
+                   cle = GA.lemme si dispo, sinon tok_mot
+                #}
+                {% set img_key = ((t.ga_lemme if t.ga_lemme is defined else '') or (t.tok_mot if t.tok_mot is defined else '') or '')|lower|trim
+                  |replace('é','e')|replace('è','e')|replace('ê','e')
+                  |replace('à','a')|replace('ù','u')|replace('î','i')|replace('ï','i')
+                  |replace('ô','o')|replace('ç','c')
+                  |replace('æ','ae')|replace('œ','oe')
+                  |replace('’','')|replace("'",'')
+                  |replace(' ','_')|replace('—','_')
+                  |replace('.','')|replace(',','')|replace(';','')|replace(':','')
+                  |replace('!','')|replace('?','')
+                  |replace('(','')|replace(')','')
+                  |replace('[','')|replace(']','')
+                  |replace('{','')|replace('}','')
+                  |replace('"','')|replace('«','')|replace('»','')
+                  |replace('/','')|replace('\\','')
+                %}
+                {% set img_file = 'v2/img/' ~ img_key ~ '.png' %}
+                {% set img_url = url_for('static', filename=img_file) %}
+                {% set img_cap = ((t.ga_lemme if t.ga_lemme is defined else '') or (t.tok_mot if t.tok_mot is defined else '') or '') %}
+
+                <span class="tok tooltip-container {{ cwork }}"
+                      data-token-id="{{ token_id }}"
+                      data-token-src="{{ token_src }}"
+                      data-token-n-src="{{ token_src }}"
+                      data-token-reord="{{ reord }}"
+
+                      data-mot="{{ ((t.tok_mot if t.tok_mot is defined else '') or '')|e }}"
+                      data-cat="{{ ((t.ga_categorie if t.ga_categorie is defined else 'inconnu') or 'inconnu')|e }}"
+                      data-lemme="{{ ((t.ga_lemme if t.ga_lemme is defined else '') or '')|e }}"
+                      data-sens="{{ ((t.ga_sens if t.ga_sens is defined else '') or '')|e }}"
+
+                      {# IMG (direct from template) #}
+                      data-img="{{ img_url }}"
+                      data-img-cap="{{ img_cap|e }}"
+
+                      {# LEX REF (contrôle sens) #}
+                      data-sens-lex-ref="{{ (sens_lex_ref or '')|e }}"
+
+                      {# PUZZLE/REWARD REF #}
+                      data-sens-ref="{{ (sref or '')|e }}"
+
+                      data-cat-ref="{{ (cat_ref or '')|e }}"
+                      data-lemme-ref="{{ (lem_ref or '')|e }}"
+                      data-cat-ok="0"
+
+                      data-marker7="{{ (((t.ga_marker7 if t.ga_marker7 is defined else '') or (t.tok_marker7 if t.tok_marker7 is defined else '') or ''))|e }}"
+
+                      data-cas="{{ ((t.ga_cas if t.ga_cas is defined else '') or '')|e }}"
+                      data-nombre="{{ ((t.ga_nombre if t.ga_nombre is defined else '') or '')|e }}"
+                      data-genre="{{ ((t.ga_genre if t.ga_genre is defined else '') or '')|e }}"
+                      data-degre="{{ ((t.ga_degre if t.ga_degre is defined else '') or '')|e }}"
+                      data-mode="{{ ((t.ga_mode if t.ga_mode is defined else '') or '')|e }}"
+                      data-temps="{{ ((t.ga_temps if t.ga_temps is defined else '') or '')|e }}"
+                      data-voix="{{ ((t.ga_voix if t.ga_voix is defined else '') or '')|e }}"
+                      data-personne="{{ ((t.ga_personne if t.ga_personne is defined else '') or '')|e }}"
+                      data-verbe-nombre="{{ ((t.ga_verbe_nombre if t.ga_verbe_nombre is defined else '') or '')|e }}"
+
+                      {# champs non exposés par ton SELECT actuel => restent vides sans casser #}
+                      data-pronom-type="{{ ((t.ga_pronom_type if t.ga_pronom_type is defined else '') or '')|e }}"
+                      data-pronom-personne="{{ ((t.ga_pronom_personne if t.ga_pronom_personne is defined else '') or '')|e }}"
+                      data-pronom-nombre="{{ ((t.ga_pronom_nombre if t.ga_pronom_nombre is defined else '') or '')|e }}"
+                      data-pronom-genre="{{ ((t.ga_pronom_genre if t.ga_pronom_genre is defined else '') or '')|e }}"
+                      data-participe-type="{{ ((t.ga_participe_type if t.ga_participe_type is defined else '') or '')|e }}"
+                      data-participe-temps="{{ ((t.ga_participe_temps if t.ga_participe_temps is defined else '') or '')|e }}"
+                      data-participe-voix="{{ ((t.ga_participe_voix if t.ga_participe_voix is defined else '') or '')|e }}"
+
+                      data-notes="{{ ((t.ga_notes if t.ga_notes is defined else '') or '')|e }}"
+                      data-role-lat="{{ ((t.ga_role_lat if t.ga_role_lat is defined else '') or '')|e }}"
+
+                      data-cas-ref="{{ (cas_ref or '')|e }}"
+                      data-nombre-ref="{{ (nb_ref or '')|e }}"
+                      data-genre-ref="{{ (gen_ref or '')|e }}"
+                      data-degre-ref="{{ (deg_ref or '')|e }}"
+                      data-mode-ref="{{ (mode_ref or '')|e }}"
+                      data-temps-ref="{{ (temps_ref or '')|e }}"
+                      data-voix-ref="{{ (voix_ref or '')|e }}"
+                      data-personne-ref="{{ (pers_ref or '')|e }}"
+                      data-verbe-nombre-ref="{{ (vbnb_ref or '')|e }}"
+                      data-pronom-type-ref="{{ (ptype_ref or '')|e }}"
+                      data-pronom-personne-ref="{{ (ppers_ref or '')|e }}"
+                      data-pronom-nombre-ref="{{ (pnb_ref or '')|e }}"
+                      data-pronom-genre-ref="{{ (pgen_ref or '')|e }}"
+                      data-participe-type-ref="{{ (partt_ref or '')|e }}"
+                      data-participe-temps-ref="{{ (partem_ref or '')|e }}"
+                      data-participe-voix-ref="{{ (partv_ref or '')|e }}"
+                >{{ (t.tok_mot if t.tok_mot is defined else '') }}
+                  <span class="tooltip">
+                    <div class="tt-title"><strong>Travail</strong></div>
+                    <div class="tt-grid">
+                      <div><strong>Cat.</strong> {{ (t.ga_categorie if t.ga_categorie is defined else '') }}</div>
+                      <div><strong>Lem.</strong> {{ (t.ga_lemme if t.ga_lemme is defined else '') }}</div>
+                      <div><strong>Sens</strong> {{ (t.ga_sens if t.ga_sens is defined else '') }}</div>
+                    </div>
+
+                    {% if cat_ref or lem_ref or sens_lex_ref or sref %}
+                      <hr class="sep">
+                      <div class="tt-title"><strong>Référence</strong></div>
+                      <div class="tt-grid">
+                        {% if cat_ref %}<div><strong>Cat.</strong> {{ cat_ref }}</div>{% endif %}
+                        {% if lem_ref %}<div><strong>Lem.</strong> {{ lem_ref }}</div>{% endif %}
+                        {% if sens_lex_ref %}<div><strong>Sens (lex)</strong> {{ sens_lex_ref }}</div>{% endif %}
+                        {% if sref %}<div><strong>Sens_ref (puzzle)</strong> {{ sref }}</div>{% endif %}
+                      </div>
+                    {% endif %}
+                  </span>
+                </span>
+              {% endfor %}
+            </div>
+
+            <div id="tokenStage" class="token-stage is-hidden" aria-hidden="true">
+              <div class="ts-word" id="tsWord">—</div>
+              <div class="ts-ray" aria-hidden="true"></div>
+            </div>
+
+          {% else %}
+            <div class="phrase-raw" id="phraseRaw">{{ phrase.content }}</div>
+            <div class="hint">Aucun token n’est présent. Utilise <strong>Remplir (si vide)</strong>.</div>
+            <form method="post" action="{{ url_for('v2_fill_tokens', phrase_id=phrase.id) }}" class="fill-row">
+              <input type="hidden" name="mode" value="if_empty">
+              <button class="btn primary" type="submit">Remplir (si vide)</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+
+      {# ---------- RIGHT : FOCUS (collé) ---------- #}
+      <aside class="scene-right" id="focusPanel" aria-label="Token focus">
+        <form id="focusForm"
+              class="focus-form"
+              method="post"
+              action="{{ url_for('v2_save_token', phrase_id=phrase.id, token_id=0) }}"
+              data-phrase-id="{{ phrase.id }}"
+        >
+          <input type="hidden" id="focusTokenId" name="token_id" value="">
+
+          {# (OPTIONNEL) hidden wiring V3.5.7: existe si tu veux poster ces champs #}
+          <input type="hidden" name="degre" id="f_degre" value="">
+          <input type="hidden" name="notes" id="f_notes" value="">
+          <input type="hidden" name="role_lat" id="f_role_lat" value="">
+
+          <div class="focus-head compact">
+            <div class="focus-row">
+              <div class="focus-mot" id="focusMot">—</div>
+              <div class="focus-mini">
+                <span class="focus-tag" id="focusCatChip">—</span>
+                <span class="focus-tag subtle" id="focusCorrChip">—</span>
+              </div>
+            </div>
+            <div class="focus-hint" id="groupTitle">—</div>
+          </div>
+
+          {# GROUPE 1 — Catégorie (VISIBLE par défaut) #}
+          <section class="focus-group" id="grpCat" aria-label="Groupe catégorie">
+            <div class="fg">
+              <label class="mini-label" for="f_categorie">Catégorie</label>
+              <select name="categorie" id="f_categorie">
+                {% for opt in CAT_OPTIONS %}
+                  <option value="{{ opt }}">{{ opt }}</option>
+                {% endfor %}
+              </select>
+              <div class="ref-under correction-only" id="refCat"></div>
+            </div>
+
+            <input type="hidden" name="mot" id="f_mot">
+          </section>
+
+          {# GROUPE 2 — Lemme / Sens (CACHÉ par défaut) #}
+          <section class="focus-group is-hidden" id="grpLex" aria-label="Groupe lemme/sens">
+            <div class="fg">
+              <label class="mini-label" for="f_lemme">Lemme</label>
+              <input name="lemme" id="f_lemme" autocomplete="off">
+              <div class="ref-under correction-only" id="refLemme"></div>
+            </div>
+
+            <div class="fg">
+              <label class="mini-label" for="f_sens">Sens (travail)</label>
+              <input name="sens" id="f_sens" autocomplete="off">
+              <div class="ref-under correction-only" id="refSens"></div>
+            </div>
+          </section>
+
+          {# GROUPE 3 — Morpho (CACHÉ par défaut) — CHIPS + hidden inputs #}
+          <section class="focus-group is-hidden" id="grpMorpho" aria-label="Groupe morpho">
+            <div class="tok-detail-stack" id="morphoStack">
+
+              {# --- NOMINAL --- #}
+              <div class="mgrp" data-show="nominal">
+                <div class="mgrp-title">Nominal (cas / nombre / genre)</div>
+
+                <div class="dblock">
+                  <label class="mini-label">Cas</label>
+                  <div class="chiprow" data-target="#f_cas" data-mode="single">
+                    <button type="button" class="chip" data-val="nominatif">nom</button>
+                    <button type="button" class="chip" data-val="accusatif">acc</button>
+                    <button type="button" class="chip" data-val="génitif">gén</button>
+                    <button type="button" class="chip" data-val="datif">dat</button>
+                    <button type="button" class="chip" data-val="ablatif">abl</button>
+                    <button type="button" class="chip" data-val="vocatif">voc</button>
+                  </div>
+                  <input type="hidden" name="cas" id="f_cas">
+                  <div class="ref-under correction-only" id="refCas"></div>
+                </div>
+
+                <div class="dblock">
+                  <label class="mini-label">Nombre</label>
+                  <div class="chiprow" data-target="#f_nombre" data-mode="single">
+                    <button type="button" class="chip" data-val="singulier">sg</button>
+                    <button type="button" class="chip" data-val="pluriel">pl</button>
+                  </div>
+                  <input type="hidden" name="nombre" id="f_nombre">
+                  <div class="ref-under correction-only" id="refNombre"></div>
+                </div>
+
+                <div class="dblock">
+                  <label class="mini-label">Genre</label>
+                  <div class="chiprow" data-target="#f_genre" data-mode="single">
+                    <button type="button" class="chip" data-val="masculin">m</button>
+                    <button type="button" class="chip" data-val="féminin">f</button>
+                    <button type="button" class="chip" data-val="neutre">n</button>
+                  </div>
+                  <input type="hidden" name="genre" id="f_genre">
+                  <div class="ref-under correction-only" id="refGenre"></div>
+                </div>
+              </div>
+
+              {# --- VERBAL --- #}
+              <div class="mgrp" data-show="verbal">
+                <div class="mgrp-title">Verbal (mode / temps / voix)</div>
+
+                <div class="dblock">
+                  <label class="mini-label">Mode</label>
+                  <div class="chiprow" data-target="#f_mode" data-mode="single">
+                    <button type="button" class="chip" data-val="indicatif">ind</button>
+                    <button type="button" class="chip" data-val="subjonctif">subj</button>
+                    <button type="button" class="chip" data-val="impératif">imp</button>
+                    <button type="button" class="chip" data-val="infinitif">inf</button>
+                    <button type="button" class="chip" data-val="participe">part</button>
+                  </div>
+                  <input type="hidden" name="mode" id="f_mode">
+                  <div class="ref-under correction-only" id="refMode"></div>
+                </div>
+
+                <div class="dblock">
+                  <label class="mini-label">Temps</label>
+                  <div class="chiprow" data-target="#f_temps" data-mode="single">
+                    <button type="button" class="chip" data-val="présent">prés</button>
+                    <button type="button" class="chip" data-val="imparfait">impf</button>
+                    <button type="button" class="chip" data-val="parfait">parf</button>
+                    <button type="button" class="chip" data-val="plus-que-parfait">pqp</button>
+                    <button type="button" class="chip" data-val="futur">fut</button>
+                  </div>
+                  <input type="hidden" name="temps" id="f_temps">
+                  <div class="ref-under correction-only" id="refTemps"></div>
+                </div>
+
+                <div class="dblock">
+                  <label class="mini-label">Voix</label>
+                  <div class="chiprow" data-target="#f_voix" data-mode="single">
+                    <button type="button" class="chip" data-val="active">act</button>
+                    <button type="button" class="chip" data-val="passive">pass</button>
+                    <button type="button" class="chip" data-val="déponent">dep</button>
+                  </div>
+                  <input type="hidden" name="voix" id="f_voix">
+                  <div class="ref-under correction-only" id="refVoix"></div>
+                </div>
+
+                <div class="dblock">
+                  <label class="mini-label">Personne</label>
+                  <div class="chiprow" data-target="#f_personne" data-mode="single">
+                    <button type="button" class="chip" data-val="1">1</button>
+                    <button type="button" class="chip" data-val="2">2</button>
+                    <button type="button" class="chip" data-val="3">3</button>
+                  </div>
+                  <input type="hidden" name="personne" id="f_personne">
+                  <div class="ref-under correction-only" id="refPersonne"></div>
+                </div>
+
+                <div class="dblock">
+                  <label class="mini-label">Vb-nombre</label>
+                  <div class="chiprow" data-target="#f_verbe_nombre" data-mode="single">
+                    <button type="button" class="chip" data-val="singulier">sg</button>
+                    <button type="button" class="chip" data-val="pluriel">pl</button>
+                  </div>
+                  <input type="hidden" name="verbe_nombre" id="f_verbe_nombre">
+                  <div class="ref-under correction-only" id="refVerbeNombre"></div>
+                </div>
+              </div>
+
+              {# --- PRONOMINAL --- #}
+              <div class="mgrp" data-show="pronominal">
+                <div class="mgrp-title">Pronom</div>
+
+                <div class="dblock">
+                  <label class="mini-label">Type</label>
+                  <div class="chiprow" data-target="#f_pronom_type" data-mode="single">
+                    <button type="button" class="chip" data-val="personnel">pers</button>
+                    <button type="button" class="chip" data-val="démonstratif">dém</button>
+                    <button type="button" class="chip" data-val="relatif">rel</button>
+                    <button type="button" class="chip" data-val="interrogatif">int</button>
+                    <button type="button" class="chip" data-val="indéfini">indéf</button>
+                    <button type="button" class="chip" data-val="réfléchi">réfl</button>
+                    <button type="button" class="chip" data-val="possessif">poss</button>
+                  </div>
+                  <input type="hidden" name="pronom_type" id="f_pronom_type">
+                  <div class="ref-under correction-only" id="refPronomType"></div>
+                </div>
+
+                <div class="dblock">
+                  <label class="mini-label">Personne</label>
+                  <div class="chiprow" data-target="#f_pronom_personne" data-mode="single">
+                    <button type="button" class="chip" data-val="1">1</button>
+                    <button type="button" class="chip" data-val="2">2</button>
+                    <button type="button" class="chip" data-val="3">3</button>
+                  </div>
+                  <input type="hidden" name="pronom_personne" id="f_pronom_personne">
+                  <div class="ref-under correction-only" id="refPronomPersonne"></div>
+                </div>
+
+                <div class="dblock">
+                  <label class="mini-label">Nombre</label>
+                  <div class="chiprow" data-target="#f_pronom_nombre" data-mode="single">
+                    <button type="button" class="chip" data-val="singulier">sg</button>
+                    <button type="button" class="chip" data-val="pluriel">pl</button>
+                  </div>
+                  <input type="hidden" name="pronom_nombre" id="f_pronom_nombre">
+                  <div class="ref-under correction-only" id="refPronomNombre"></div>
+                </div>
+
+                <div class="dblock">
+                  <label class="mini-label">Genre</label>
+                  <div class="chiprow" data-target="#f_pronom_genre" data-mode="single">
+                    <button type="button" class="chip" data-val="masculin">m</button>
+                    <button type="button" class="chip" data-val="féminin">f</button>
+                    <button type="button" class="chip" data-val="neutre">n</button>
+                  </div>
+                  <input type="hidden" name="pronom_genre" id="f_pronom_genre">
+                  <div class="ref-under correction-only" id="refPronomGenre"></div>
+                </div>
+              </div>
+
+              {# --- PARTICIPE --- #}
+              <div class="mgrp" data-show="participe">
+                <div class="mgrp-title">Participe</div>
+
+                <div class="dblock">
+                  <label class="mini-label">Type</label>
+                  <div class="chiprow" data-target="#f_participe_type" data-mode="single">
+                    <button type="button" class="chip" data-val="présent">prés</button>
+                    <button type="button" class="chip" data-val="parfait">parf</button>
+                    <button type="button" class="chip" data-val="futur">fut</button>
+                  </div>
+                  <input type="hidden" name="participe_type" id="f_participe_type">
+                  <div class="ref-under correction-only" id="refParticipeType"></div>
+                </div>
+
+                <div class="dblock">
+                  <label class="mini-label">Temps</label>
+                  <div class="chiprow" data-target="#f_participe_temps" data-mode="single">
+                    <button type="button" class="chip" data-val="présent">prés</button>
+                    <button type="button" class="chip" data-val="parfait">parf</button>
+                    <button type="button" class="chip" data-val="futur">fut</button>
+                  </div>
+                  <input type="hidden" name="participe_temps" id="f_participe_temps">
+                  <div class="ref-under correction-only" id="refParticipeTemps"></div>
+                </div>
+
+                <div class="dblock">
+                  <label class="mini-label">Voix</label>
+                  <div class="chiprow" data-target="#f_participe_voix" data-mode="single">
+                    <button type="button" class="chip" data-val="active">act</button>
+                    <button type="button" class="chip" data-val="passive">pass</button>
+                    <button type="button" class="chip" data-val="déponent">dep</button>
+                  </div>
+                  <input type="hidden" name="participe_voix" id="f_participe_voix">
+                  <div class="ref-under correction-only" id="refParticipeVoix"></div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          {# GROUPE 4 — Sens_ref (récompense) (CACHÉ par défaut) #}
+          <section class="focus-group is-hidden" id="grpRef" aria-label="Groupe sens_ref">
+            <div class="fg">
+              <label class="mini-label">Sens de référence (récompense)</label>
+              <div class="ref-card" id="refSensRef">—</div>
+              <div class="hint subtle">Débloqué quand Catégorie + Lemme/Sens + Morpho sont validés.</div>
+            </div>
+          </section>
+
+          <div class="focus-actions">
+            <span class="badge" id="focusDirty" aria-hidden="true">modifié</span>
+            <button class="btn primary" type="submit" id="focusSave">Sauver</button>
+          </div>
+        </form>
+
+        <div class="focus-empty" id="focusEmpty">
+          <div class="hint">Cliquez un token dans la phrase.</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {# =========================
+     PUZZLE (récompense sens_ref par token)
+     ========================= #}
+  {% if tokens_list and total_tokens > 0 %}
+  <section class="card puzzle-stage" id="puzzleStage" data-ready="0" aria-label="Puzzle sens_ref">
+    <div class="card-head">
+      <div class="card-title">Puzzle</div>
+      <div class="card-subtle">Chaque case révèle <strong>sens_ref</strong> quand le token est “épuisé”.</div>
+    </div>
+
+    <div class="puzzle-row" id="puzzleRow" aria-live="polite">
+      {% for t in tokens_list %}
+        {% set token_id  = t.token_id %}
+        {% set token_src = t.token_n_src %}
+        {% set reord     = t.token_n_reord %}
+        {% set sref      = (t.gr_sens_ref if t.gr_sens_ref is defined else '') or '' %}
+
+        <button
+          type="button"
+          class="pz-tile is-locked"
+          data-token-id="{{ token_id }}"
+          data-token-src="{{ token_src }}"
+          data-token-reord="{{ reord }}"
+          data-mot="{{ ((t.tok_mot if t.tok_mot is defined else '') or '')|e }}"
+          data-cat="{{ ((t.ga_categorie if t.ga_categorie is defined else 'inconnu') or 'inconnu')|e }}"
+          data-sens-ref="{{ (sref or '')|e }}"
+          aria-disabled="true"
+          title="{{ ((t.tok_mot if t.tok_mot is defined else '') or '')|e }}"
+        >
+          <span class="pz-k">{{ token_src }}</span>
+          <span class="pz-body">
+            <span class="pz-lock">• • •</span>
+            <span class="pz-ref is-hidden"></span>
+          </span>
+        </button>
+      {% endfor %}
+    </div>
+
+    <div class="hint subtle" id="puzzleHint">
+      Les tokens “légers” (adverbes, prépositions…) se révèlent plus tôt que les tokens “denses” (verbes…).
+    </div>
+  </section>
+  {% endif %}
+
+  {# =========================
+     REORDER (DnD sens_ref vers l'ordre de traduction)
+     ========================= #}
+  {% if tokens_list and total_tokens > 0 %}
+  <section class="card reorder-stage is-hidden" id="reorderStage" data-ready="0" aria-label="Réordonnancement traduction">
+    <div class="card-head">
+      <div class="card-title">Réordonnancement</div>
+      <div class="card-subtle">Glisser les tuiles <strong>sens_ref</strong> dans les cases de l’ordre de traduction.</div>
+    </div>
+
+    <div class="reorder-grid">
+      <div class="reorder-col">
+        <div class="reorder-col-title">Source (phrase)</div>
+        <div class="source-pool" id="sourcePool">
+          {% for t in tokens_list %}
+            {% set token_id  = t.token_id %}
+            {% set token_src = t.token_n_src %}
+            {% set sref      = (t.gr_sens_ref if t.gr_sens_ref is defined else '') or '' %}
+            <div
+              class="src-tile"
+              draggable="false"
+              data-token-id="{{ token_id }}"
+              data-token-src="{{ token_src }}"
+              data-mot="{{ ((t.tok_mot if t.tok_mot is defined else '') or '')|e }}"
+              data-sens-ref="{{ (sref or '')|e }}"
+            >
+              <span class="src-mot">{{ (t.tok_mot if t.tok_mot is defined else '') }}</span>
+              <span class="src-ref">{{ sref }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="reorder-col">
+        <div class="reorder-col-title">Ordre traduction</div>
+
+        {% set trad_items = translation_items if translation_items is defined and translation_items else [] %}
+        {% if trad_items and trad_items|length > 0 %}
+          <div class="target-slots" id="targetSlots">
+            {% for it in trad_items|sort(attribute='token_n_reord') %}
+              <div
+                class="slot is-empty"
+                data-slot="{{ it.token_n_reord }}"
+                data-expected-token-src="{{ it.token_n_src }}"
+              >
+                <div class="slot-k">#{{ it.token_n_reord }}</div>
+                <div class="slot-drop">Déposer ici</div>
+                <div class="slot-corr is-hidden">
+                  Correction : <span class="slot-corr-val">{{ it.sens_ref }}</span>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="hint">
+            Aucun <strong>token_n_reord</strong>/<strong>sens_ref</strong> n’est disponible. (À remplir via CSV.)
+          </div>
+        {% endif %}
+
+        <div class="reorder-actions">
+          <button class="btn primary" type="button" id="validateReorder" disabled>Valider</button>
+          <span class="hint subtle" id="reorderStatus">Complétez d’abord le puzzle.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {# =========================
+     IMG MODAL (clic tokenStage -> image)
+     ========================= #}
+  <div id="imgModal" class="img-modal" hidden>
+    <div class="img-modal-backdrop" data-close="1"></div>
+    <div class="img-modal-card" role="dialog" aria-modal="true" aria-label="Image token">
+      <button type="button" class="img-modal-x" data-close="1" aria-label="Fermer">×</button>
+      <img id="imgModalImg" class="img-modal-img" alt="">
+      <div id="imgModalCap" class="img-modal-cap"></div>
+    </div>
+  </div>
+
+</div>{# /#studyRoot #}
+
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script defer src="{{ url_for('static', filename='v2/js/study.js') }}"></script>
+{% endblock %}

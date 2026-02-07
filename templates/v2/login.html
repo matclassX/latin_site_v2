@@ -1,0 +1,63 @@
+{# templates/v2/login.html — Switch user (V1) #}
+{% extends "v2/base.html" %}
+{% if is_admin %}
+  <a class="btn" href="{{ url_for('bp_admin.v2_admin_users') }}">Administration</a>
+{% endif %}
+
+{% block title %}Se connecter{% endblock %}
+{% block brand_subtitle %}Se connecter{% endblock %}
+{% block body_class %}is-login{% endblock %}
+
+{% block top_actions %}
+  <a class="btn" href="{{ url_for('v2_home') }}">Retour</a>
+{% endblock %}
+
+{% block content %}
+<section class="card" style="padding:16px;">
+  <div class="card-head">
+    <div class="card-title">Choisir un profil</div>
+    <div class="card-subtle">Prototype : profils locaux (sans mot de passe).</div>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div style="margin-top:12px; display:grid; gap:8px;">
+        {% for cat, msg in messages %}
+          <div class="hint subtle" style="border:1px solid rgba(255,255,255,.10); padding:10px 12px; border-radius:14px;">
+            {{ msg }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <form method="post" action="{{ url_for('v2_login_post') }}" style="margin-top:12px; display:grid; gap:10px; max-width:540px;">
+    <input type="hidden" name="action" value="select">
+    <label class="subtle">Profil existant</label>
+    <select class="input" name="user_id">
+      {% for u in users %}
+        <option value="{{ u.id }}" {% if active_user_id == u.id %}selected{% endif %}>
+          {{ u.slug }}{% if u.display_name %} — {{ u.display_name }}{% endif %}{% if u.is_active is defined and not u.is_active %} (inactif){% endif %}
+        </option>
+      {% endfor %}
+    </select>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn primary" type="submit">Entrer</button>
+      <a class="btn" href="{{ url_for('v2_home') }}">Annuler</a>
+    </div>
+  </form>
+
+  <hr style="margin:16px 0; border:0; border-top:1px solid rgba(255,255,255,.08);">
+
+  <form method="post" action="{{ url_for('v2_login_post') }}" style="display:grid; gap:10px; max-width:540px;">
+    <input type="hidden" name="action" value="create">
+    <label class="subtle">Créer un nouveau profil</label>
+    <input class="input" type="text" name="slug" placeholder="slug (ex: eleve1)" spellcheck="false">
+    <input class="input" type="text" name="display_name" placeholder="nom affiché (optionnel)" spellcheck="false">
+    <div style="display:flex; gap:10px;">
+      <button class="btn" type="submit">Créer & entrer</button>
+    </div>
+    <div class="hint subtle">Email auto : slug@local — mot de passe ignoré pour l’instant.</div>
+  </form>
+</section>
+{% endblock %}
